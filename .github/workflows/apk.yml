@@ -1,3 +1,4 @@
+
 name: Construir APK
 
 on:
@@ -11,6 +12,7 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -23,12 +25,13 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Instalar SDK de Android 36
+      - name: Instalar herramientas del SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager --install "cmdline-tools;latest" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          yes | sdkmanager --licenses
 
       - name: Instalar dependencias
         run: npm install
