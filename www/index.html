@@ -162,13 +162,13 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #toast.on{transform:none}
 @keyframes pop{0%{transform:scale(.78)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
-#sp{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;transition:opacity .45s ease}
+#sp{position:fixed;inset:0;z-index:50;background:linear-gradient(155deg,#eff8ff 0%,#f8fafc 48%,#fff1f2 100%);color:#172b4d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;transition:opacity .45s ease}
 #sp.out{opacity:0;pointer-events:none}
-#sp .ver{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:16px;font-size:13px;color:var(--mut);animation:rise .6s .6s both ease-out}
-#sp .ver b{margin-left:6px;padding:2px 8px;border-radius:10px;background:var(--acc);color:var(--accfg);font-size:11px;letter-spacing:.06em}
-#sp svg{width:96px;height:96px;filter:drop-shadow(0 8px 18px rgba(15,118,110,.35));animation:popin .7s cubic-bezier(.34,1.56,.64,1)}
-#sp h2{font:400 34px/1.1 Georgia,"Times New Roman",serif;margin:0;animation:rise .6s .25s both ease-out}
-#sp p{margin:0;color:var(--mut);animation:rise .6s .4s both ease-out}
+#sp .ver{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:16px;font-size:13px;color:#476078;animation:rise .6s .6s both ease-out}
+#sp .ver b{margin-left:6px;padding:3px 9px;border-radius:10px;background:#fb7185;color:#fff;font-size:11px;letter-spacing:.08em;box-shadow:0 3px 10px rgba(251,113,133,.25)}
+#sp svg{width:104px;height:104px;filter:drop-shadow(0 10px 22px rgba(14,116,144,.24));animation:popin .7s cubic-bezier(.34,1.56,.64,1)}
+#sp h2{font:600 32px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#123b59;margin:0;animation:rise .6s .25s both ease-out}
+#sp p{margin:0;color:#567087;animation:rise .6s .4s both ease-out}
 #sp p::first-letter{text-transform:uppercase}
 @keyframes popin{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
@@ -177,7 +177,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </style>
 </head>
 <body>
-<div id="sp" role="status" aria-live="polite"><div class="ver">Versión 0.01<b>ALFA</b></div><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0f766e"/><rect x="33" y="14" width="5" height="14" rx="2.5" fill="#fff"/><rect x="62" y="14" width="5" height="14" rx="2.5" fill="#fff"/><path d="M26 24h48a6 6 0 0 1 6 6v11H20V30a6 6 0 0 1 6-6z" fill="#c0262d"/><path d="M20 41h60v35a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="#fff"/><path d="M30 52h40M30 62h40M30 72h40" stroke="#0f766e" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0 10"/></svg><h2 id="spH"></h2><p id="spD"></p></div>
+<div id="sp" role="status" aria-live="polite"><div class="ver">Versión 0.02<b>ALFA</b></div><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="splashBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#splashBg)"/><rect x="33" y="14" width="5" height="14" rx="2.5" fill="#fff"/><rect x="62" y="14" width="5" height="14" rx="2.5" fill="#fff"/><path d="M26 24h48a6 6 0 0 1 6 6v11H20V30a6 6 0 0 1 6-6z" fill="#fb7185"/><path d="M20 41h60v35a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="#fff"/><path d="M30 52h40M30 62h40M30 72h40" stroke="#0f766e" stroke-width="5.6" stroke-linecap="round"/><circle cx="70" cy="72" r="15" fill="#22c55e" stroke="#fff" stroke-width="3"/><path d="m63 72 5 5 9-11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="spH"></h2><p id="spD"></p></div>
 <div class="app">
   <h1 id="tit" class="sr"></h1>
   <div id="leg" class="leg" aria-label="Leyenda de colores"></div>
@@ -212,7 +212,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <path d="M37 5Q39 -3 47 1" stroke="#327a32" stroke-width="4.5" fill="none" stroke-linecap="round"/>
 <g class="dGl"><path d="M23 27l7-10 7 10zM43 27l7-10 7 10z" fill="#ffe27a" stroke="#2a1646" stroke-width="2" stroke-linejoin="round"/><path d="M21 38Q40 56 59 38L54 36 49 42 44 36 40 43 36 36 31 42 26 36z" fill="#ffe27a" stroke="#2a1646" stroke-width="2" stroke-linejoin="round"/></g></g>
 </g></svg><div class="ht"><b class="hwl">¡Feliz Halloween!</b><span class="hs">31 DE OCTUBRE</span></div></div>
-  <div id="vD"><div id="ovH" class="hrs"></div><div class="acts"><button id="ovI">📅 A calendario</button><span class="sp"></span><button id="ovC">Cerrar</button></div></div>
+  <div id="vD"><div id="ovH" class="hrs"></div><div class="acts"><span class="sp"></span><button id="ovC">Cerrar</button></div></div>
   <div id="vE" hidden>
     <div class="seg" role="group" aria-label="Tipo de anotación"><button id="tn">📝 Nota</button><button id="te">📌 Evento</button><button id="tc">🎂 Cumpleaños</button></div>
     <div class="fld"><label for="eT">Texto</label><div class="row"><input id="eT" maxlength="200" autocomplete="off"><button id="eV" aria-label="Dictar" aria-pressed="false">🎤</button></div></div>
@@ -422,7 +422,7 @@ function check(){
       if(now>=T-lead*60000&&now<T&&!done[id]){done[id]=T;ch=true;notify(IC[it.type]+" "+TN[it.type]+" a las "+two(it.hour)+":00 (en "+Math.max(1,Math.round((T-now)/60000))+" min)",it.text,id)}})}
   for(k in done)if(done[k]<now-864e5){delete done[k];ch=true}
   if(ch)sv("calendario-avisados",done)}
-function avMsg(){var s="";if(lead){if(LN)s="Avisos del móvil activados: te llegarán aunque la app esté cerrada.";else if(!window.Notification)s="Este navegador no admite notificaciones: verás el aviso dentro de la app.";else if(Notification.permission=="denied")s="Notificaciones bloqueadas en el navegador: solo verás el aviso dentro de la app.";else if(Notification.permission=="granted")s="Avisos activados. Solo suenan con la app abierta o en segundo plano. Para avisos fiables, usa «A calendario» dentro de un día.";else s="Permite las notificaciones cuando el navegador te lo pida."}$("avM").textContent=s}
+function avMsg(){var s="";if(lead){if(LN)s="Avisos del móvil activados: te llegarán aunque la app esté cerrada.";else if(!window.Notification)s="Este navegador no admite notificaciones: verás el aviso dentro de la app.";else if(Notification.permission=="denied")s="Notificaciones bloqueadas en el navegador: solo verás el aviso dentro de la app.";else if(Notification.permission=="granted")s="Avisos activados. Solo suenan con la app abierta o en segundo plano.";else s="Permite las notificaciones cuando el navegador te lo pida."}$("avM").textContent=s}
 /* ---- dictado ---- */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function stopV(){if(rec){try{rec.stop()}catch(e){}}}
@@ -450,6 +450,8 @@ $("fl").onclick=function(e){var l=e.target.closest("li[data-d]");if(l)openN(+l.g
 $("leg").onclick=function(e){var b=e.target.closest(".lg");if(b)openC(b.getAttribute("data-c"))};
 $("ovH").onclick=function(e){var c=e.target.closest(".ch"),a=e.target.closest(".ad");if(c)openE(c.getAttribute("data-id"));else if(a)openE(null,+a.getAttribute("data-h"))};
 $("ovC").onclick=closeN;$("eB").onclick=backD;$("cB").onclick=closeN;
+// En Android, el botón Atrás vuelve al calendario en vez de cerrar la app desde el editor.
+(function(){var app=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(app&&app.addListener){app.addListener("backButton",function(){if($("ov").className==="on"){closeN()}else if(typeof render==="function"){render()}})}})();
 $("ov").onclick=function(e){if(e.target===this)closeN()};
 ["n","e","c"].forEach(function(k){$("t"+k).onclick=function(){setType(k);if(k=="c"&&!E&&!$("eR").value){$("eR").value="y";$("eUw").hidden=false}}});
 $("eR").onchange=function(){$("eUw").hidden=!this.value};
@@ -465,21 +467,7 @@ $("eV").onclick=function(){
   var pp=document.permissionsPolicy||document.featurePolicy;
   if(pp&&pp.allowsFeature&&!pp.allowsFeature("microphone")){say("Esta página está incrustada en otra y el micrófono está bloqueado desde fuera. Descarga el archivo o abre la app instalada para dictar.");return}
   startV()};
-$("ovI").onclick=function(){
-  var L=dayIt(y,m,cur),mm=lead||15,ts=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",o=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Calendario//ES","CALSCALE:GREGORIAN"];
-  L.forEach(function(it){
-    var s=pd(it.date),Y=s.getFullYear(),M=s.getMonth(),d=s.getDate(),fr={w:"WEEKLY",m:"MONTHLY",y:"YEARLY"}[it.rep],un=it.until?it.until.replace(/-/g,""):"";
-    o.push("BEGIN:VEVENT","UID:"+it.id+"@calendario","DTSTAMP:"+ts);
-    if(it.hour==null)o.push("DTSTART;VALUE=DATE:"+iso(Y,M,d).replace(/-/g,""),"DTEND;VALUE=DATE:"+fd(new Date(Y,M,d+1)).slice(0,8));
-    else o.push("DTSTART:"+fd(new Date(Y,M,d,it.hour)),"DTEND:"+fd(new Date(Y,M,d,it.hour+1)));
-    if(fr)o.push("RRULE:FREQ="+fr+(un?";UNTIL="+un+(it.hour==null?"":"T235959"):""));
-    o.push("SUMMARY:"+icsEsc(IC[it.type]+" "+it.text));
-    if(it.hour!=null)o.push("BEGIN:VALARM","TRIGGER:-PT"+mm+"M","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(it.text),"END:VALARM");
-    o.push("END:VEVENT")});
-  if(!L.length){say("No hay anotaciones este día para añadir al calendario.");return}
-  o.push("END:VCALENDAR");
-  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([o.join("\r\n")],{type:"text/calendar;charset=utf-8"}));a.download="calendario-"+iso(y,m,cur)+".ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-  say("Archivo creado. Ábrelo para añadir "+L.length+(L.length==1?" anotación":" anotaciones")+" a tu calendario (las que tienen hora, con aviso "+mm+" min antes).")};
+
 $("selA").value=String(lead);avMsg();
 $("selA").onchange=function(){
   lead=+this.value;sv("calendario-aviso",lead);schedSync();
