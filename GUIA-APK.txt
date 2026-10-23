@@ -1,0 +1,44 @@
+GUÍA · CALENDARIO COMO APP DE ANDROID (AVISOS EN EL PROPIO MÓVIL)
+==================================================================
+Con esto GitHub te fabrica gratis un archivo APK de la app. Los avisos se programan dentro del móvil, a la hora exacta,
+sin servidores ni apps de calendario. Mejor hacerlo desde un ordenador (subir carpetas desde el móvil es incómodo).
+
+PARTE 1 · Crear el repositorio
+1. En github.com pulsa "New" (nuevo repositorio). Nombre: calendario-android. Márcalo como PRIVATE. Pulsa "Create repository".
+2. Descomprime calendario-android.zip.
+3. En el repositorio pulsa "Add file" → "Upload files" y arrastra TODO el contenido descomprimido, con sus carpetas
+   (.github, assets, keystore, scripts, www y los archivos sueltos). Pulsa "Commit changes".
+   Si la carpeta oculta ".github" no se sube:
+   - "Add file" → "Create new file". En el nombre escribe  .github/workflows/apk.yml  (al escribir la barra se crean las carpetas).
+   - Pega dentro el contenido del archivo apk.yml y pulsa "Commit changes".
+
+PARTE 2 · Fabricar el APK
+4. Abre la pestaña "Actions". Si te lo pide, pulsa el botón verde para activar los workflows.
+5. Elige "Construir APK" → "Run workflow" → "Run workflow". (También se lanza solo cada vez que subes cambios.)
+6. Espera unos 8–15 minutos la primera vez. Si termina con una marca verde, ha ido bien.
+   Si sale en rojo: abre el paso que falla, copia las últimas líneas del error y pégamelas aquí; lo corrijo.
+
+PARTE 3 · Instalar en el móvil
+7. En el repositorio entra en "Releases" (a la derecha de la pestaña Code) → abre la última "Calendario alfa" →
+   en "Assets" toca  app-debug.apk  para descargarlo. (Inicia sesión en GitHub en el navegador del móvil si lo pide.)
+8. Abre el archivo descargado. Android te pedirá permitir instalar apps desde ese origen (Chrome o Archivos): permítelo.
+   Si Play Protect avisa de una app desconocida, pulsa "Instalar de todos modos". Después, "Instalar".
+
+PARTE 4 · Primer uso
+9. Abre Calendario. Con la campana 🔔 elige cuánto antes quieres el aviso (5 min, 15 min, 1 hora...). Permite las notificaciones.
+10. Pulsa ⚙️. Si pone que los avisos pueden retrasarse, pulsa "Permitir avisos exactos" y activa "Alarmas y recordatorios".
+11. Pulsa "Probar (5 s)", cierra la app y espera: debe llegar una notificación.
+12. Importante en algunas marcas (Samsung, Xiaomi, Huawei, Oppo...): Ajustes → Aplicaciones → Calendario → Batería →
+    "Sin restricciones", para que el móvil no bloquee los avisos.
+
+Actualizar la app
+- Cuando te pase archivos nuevos, sube el nuevo  www/index.html  al repositorio (reemplaza el anterior). GitHub fabrica un APK
+  nuevo; descárgalo e instálalo encima de la app. Tus notas se conservan porque la firma es siempre la misma.
+
+Cosas que conviene saber
+- Esta app es DISTINTA de la que instalaste desde GitHub Pages. Las notas de aquella no pasan solas a esta.
+- El móvil guarda programados los próximos 64 avisos y los renueva cada vez que abres la app o cambias algo.
+  Si pasas muchas semanas sin abrirla, pueden agotarse.
+- El dictado por voz no funciona dentro de la app de Android; usa el micrófono del teclado.
+- Los repositorios privados tienen un límite mensual de minutos gratis de GitHub Actions; para esto sobra.
+- La clave de firma va incluida en el repositorio. Es para uso personal: mantén el repositorio PRIVADO.
