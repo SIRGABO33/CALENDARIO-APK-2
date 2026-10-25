@@ -175,6 +175,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .emr button{min-height:36px;padding:2px 8px;font-size:18px}
 #eE{font-size:20px}
 #vE .acts{position:sticky;bottom:0;background:var(--card);padding:10px 0 2px;margin-top:8px;border-top:1px solid var(--line);z-index:2}
+.fld textarea{font:16px/1.3 system-ui,sans-serif;width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical}
+#vV{overflow-y:auto;min-height:0;flex:1;overscroll-behavior:contain}
+#vV p{margin:0 0 8px;color:var(--mut);font-size:13px}
 #bVoz{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-size:18px}
 @keyframes popin{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
@@ -236,6 +239,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   <div id="vC" hidden>
     <label class="fld">Uso de este color<input id="cN" maxlength="40" placeholder="Ej.: Examen"></label>
     <div class="acts"><button id="cS" class="pri">Guardar</button><button id="cF">Olvidar uso</button><span class="sp"></span><button id="cB">Cancelar</button></div>
+  </div>
+  <div id="vV" hidden>
+    <p>Di, por ejemplo: «crea un evento partido de fútbol mañana a las 8 de la tarde, avísame una hora antes». Si el micrófono falla, escribe el comando aquí o dícta­lo con el micrófono del teclado del móvil.</p>
+    <label class="fld">Comando<textarea id="vT" rows="3" placeholder="Crea un evento…"></textarea></label>
+    <div class="acts"><button id="vH" class="pri">🎤 Hablar</button><button id="vK">Crear</button><span class="sp"></span><button id="vX">Cancelar</button></div>
   </div>
   <div id="ovM" class="msg" aria-live="polite"></div>
 </div></div>
@@ -363,7 +371,7 @@ function go(dx){
   render()}
 /* ---- hoja del día ---- */
 function say(s){$("ovM").textContent=s}
-function show(w){["vD","vE","vC"].forEach(function(k){$(k).hidden=k!=w});say("");stopV()}
+function show(w){["vD","vE","vC","vV"].forEach(function(k){$(k).hidden=k!=w});say("");stopV()}
 function setT(a){$("ovT").textContent=a;$("ovF").style.display="none";$("ovA").innerHTML="";$("gtab").hidden=true;$("hwb").hidden=true}
 function dayHead(){var f=hol(y)[m+"-"+cur];$("ovT").textContent=WD[new Date(y,m,cur).getDay()]+", "+cur+" de "+MES[m]+" de "+y;$("ovF").textContent=f||"";$("ovF").style.display=f?"":"none";$("ovA").innerHTML=evs(y,m,cur).map(function(q){return'<span class="tg">'+q.i+' '+q.t+'</span>'}).join("");$("gtab").hidden=!gta(y,m,cur);$("hwb").hidden=!hal(y,m,cur)}
 function buildH(){
@@ -546,28 +554,41 @@ function parseVoz(raw){
   r.text=tt?tt.charAt(0).toUpperCase()+tt.slice(1):"";
   return r}
 async function escuchar(){
-  if(SRN){try{await SRN.requestPermissions()}catch(e){}
-    var r=await SRN.start({language:"es-ES",maxResults:3,prompt:"Dime qué quieres crear",popup:true,partialResults:false});
-    return(r&&r.matches&&r.matches[0])||""}
-  return new Promise(function(ok){var q=new SR();q.lang="es-ES";q.interimResults=false;q.continuous=false;
+  if(SRN){
+    var d={},err="";
+    try{var pm=await SRN.requestPermissions();d.perm=pm&&pm.speechRecognition}catch(e){d.perm="error: "+(e&&e.message||e)}
+    try{var av=await SRN.available();d.av=av&&av.available}catch(e){d.av="error: "+(e&&e.message||e)}
+    for(var i=0;i<2;i++){
+      try{
+        var r=await Promise.race([SRN.start({language:"es-ES",maxResults:3,prompt:"Dime qué quieres crear",popup:i==0,partialResults:false}),new Promise(function(_,no){setTimeout(function(){no(new Error("tiempo agotado"))},45000)})]);
+        return(r&&r.matches&&r.matches[0])||"";
+      }catch(e){
+        err=String(e&&e.message||e);try{await SRN.stop()}catch(x){}
+        if(/cancel/i.test(err))throw new Error("cancelado");
+      }}
+    throw new Error(err+" (permiso: "+d.perm+", disponible: "+d.av+")")}
+  return new Promise(function(ok,no){var q=new SR();q.lang="es-ES";q.interimResults=false;q.continuous=false;
     q.onresult=function(e){ok(e.results[0][0].transcript)};
-    q.onerror=function(e){toast((e.error=="not-allowed"||e.error=="service-not-allowed")?"No hay permiso para usar el micrófono.":"No se ha podido escuchar ("+e.error+").");ok("")};
+    q.onerror=function(e){no(new Error(e.error=="not-allowed"||e.error=="service-not-allowed"?"el navegador no permite usar el micrófono aquí":"error "+e.error))};
     q.onend=function(){ok("")};
-    try{q.start()}catch(e){ok("")}})}
+    try{q.start()}catch(e){no(e)}})}
+function aviso(s){if($("ov").className=="on")say(s);else toast(s)}
 function voz(raw){
-  var r=parseVoz(raw);
-  if(!r.text){toast("No he entendido qué quieres crear. Prueba: «crea un evento partido mañana a las 8 de la tarde».");return}
-  var d=r.date;if(d.getFullYear()<MIN||d.getFullYear()>MAX){toast("Esa fecha queda fuera del calendario (2026–2099).");return}
+  var r=parseVoz(raw||"");
+  if(!r.text){aviso("No he entendido qué quieres crear. Prueba: «crea un evento partido mañana a las 8 de la tarde».");return false}
+  var d=r.date;if(d.getFullYear()<MIN||d.getFullYear()>MAX){aviso("Esa fecha queda fuera del calendario (2026–2099).");return false}
   y=d.getFullYear();m=d.getMonth();cur=d.getDate();mode="mes";fd0=cur;render();
   openE(null,-1,{type:r.type,date:iso(y,m,cur),hour:r.hour,text:r.text,al:r.al,rep:r.rep,em:r.em});
-  openOv();say("🎤 Has dicho: «"+raw+"». Revisa los datos y pulsa Guardar."+(r.notas.length?" "+r.notas.join(" "):""))}
-if(!SRN&&!SR)$("bVoz").hidden=true;
-$("bVoz").onclick=async function(){
-  toast("🎤 Escuchando… di, por ejemplo: «crea un evento partido mañana a las 8 de la tarde»");
-  var t="";try{t=await escuchar()}catch(e){$("toast").className="";toast("No se pudo usar el micrófono: "+(e&&e.message||e));return}
-  $("toast").className="";
-  if(!t){toast("No te he entendido. Inténtalo de nuevo.");return}
-  voz(t)};
+  openOv();say("🎤 Has dicho: «"+raw+"». Revisa los datos y pulsa Guardar."+(r.notas.length?" "+r.notas.join(" "):""));return true}
+async function hablar(){
+  say("🎤 Escuchando… habla ahora.");$("vH").disabled=true;
+  try{var t=await escuchar();
+    if(t){$("vT").value=t;voz(t)}else say("No te he entendido. Inténtalo de nuevo o escribe el comando.")}
+  catch(e){say(e&&e.message=="cancelado"?"Dictado cancelado. Pulsa «Hablar» para repetirlo o escribe el comando.":"No se pudo escuchar: "+(e&&e.message||e)+". Puedes escribir el comando aquí o dictarlo con el micrófono del teclado.")}
+  $("vH").disabled=false}
+function openV(){fd0=0;selD(0);setT("Crear por voz");show("vV");$("vT").value="";$("vH").hidden=!SRN&&!SR;openOv();if(SRN||SR)hablar()}
+$("bVoz").onclick=openV;$("vH").onclick=hablar;$("vX").onclick=closeN;
+$("vK").onclick=function(){var t=$("vT").value.trim();if(!t){say("Escribe o dicta el comando.");return}voz(t)};
 /* ---- eventos del editor: emoji y avisos ---- */
 (function(){var s="";AO.forEach(function(o){s+='<option value="'+o[0]+'">'+o[1]+'</option>'});$("eA1").innerHTML=s;$("eA2").innerHTML=s;
   var q="";["⚽","🎂","🎉","🩺","📚","✈️","💼","🛒","🍽️","🏋️"].forEach(function(e){q+='<button type="button" data-e="'+e+'">'+e+'</button>'});$("emr").innerHTML=q})();
