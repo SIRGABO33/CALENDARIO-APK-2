@@ -183,14 +183,52 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 @keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes slideup{from{transform:translateY(48px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mb{order:-1;width:44px;padding:0;font-size:22px}
+#mbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
+#menu{position:fixed;top:0;bottom:0;left:0;width:min(260px,80vw);background:var(--card);z-index:41;padding:calc(env(safe-area-inset-top,0px) + 20px) 12px;box-shadow:4px 0 24px rgba(0,0,0,.25)}
+#menu button{display:block;width:100%;text-align:left;margin-bottom:8px;border-color:transparent;min-height:52px}
+#menu button.on{background:var(--acc);color:var(--accfg)}
+#agua h2{margin:0;font-size:22px}
+#gota{display:block;width:170px;margin:8px auto;color:#1d8fe1}
+#agNum{text-align:center;font-size:26px;font-weight:700;margin:0}
+#agMsg{text-align:center;color:var(--mut);margin:4px 0 14px}
+.vas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.vas button{min-height:60px}
+#agHist{padding:0;list-style:none}
+#agHist li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
 </style>
 </head>
 <body>
 <div id="sp" role="status" aria-live="polite"><div class="ver">Versión 0.03<b>ALFA</b></div><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" rx="22" fill="#0f766e" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><rect x="33" y="14" width="5" height="14" rx="2.5" fill="#fff"/><rect x="62" y="14" width="5" height="14" rx="2.5" fill="#fff"/><path d="M26 24h48a6 6 0 0 1 6 6v11H20V30a6 6 0 0 1 6-6z" fill="#c0262d"/><path d="M20 41h60v35a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="#fff"/><path d="M30 52h40M30 62h40M30 72h40" stroke="#0f766e" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0 10"/></svg><h2 id="spH"></h2><p id="spD"></p></div>
-<div class="app">
+<div id="mbg" hidden></div>
+<nav id="menu" aria-label="Menú" hidden>
+  <button id="mCal" class="on">📅 Calendario</button>
+  <button id="mAg">💧 Bebe agua</button>
+</nav>
+<section id="agua" class="app" hidden>
+  <div class="bar"><button class="mb" aria-label="Abrir menú">☰</button><h2>Bebe agua</h2></div>
+  <svg id="gota" viewBox="0 0 100 124" aria-hidden="true"><clipPath id="gc"><path d="M50 4C50 4 12 52 12 82a38 38 0 0 0 76 0C88 52 50 4 50 4Z"/></clipPath>
+    <rect id="agNivel" x="0" y="120" width="100" height="124" fill="currentColor" clip-path="url(#gc)"/>
+    <path d="M50 4C50 4 12 52 12 82a38 38 0 0 0 76 0C88 52 50 4 50 4Z" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+  <p id="agNum" aria-live="polite"></p>
+  <p id="agMsg"></p>
+  <div class="vas">
+    <button data-ml="200">☕ Taza<br>200 ml</button><button data-ml="250">🥛 Vaso<br>250 ml</button>
+    <button data-ml="330">🧃 Botellín<br>330 ml</button><button data-ml="500">🍶 Botella<br>500 ml</button>
+  </div>
+  <div class="bar"><input id="agOtro" type="number" inputmode="numeric" min="1" max="2000" placeholder="Otra cantidad (ml)" aria-label="Otra cantidad en mililitros" style="flex:1;min-width:0"><button id="agAdd">Añadir</button></div>
+  <div class="bar"><button id="agUndo">Deshacer último</button></div>
+  <h3>Por qué hidratarte</h3>
+  <p>El agua ayuda a regular la temperatura, transportar nutrientes, eliminar desechos por los riñones, lubricar las articulaciones y mantener la concentración. La pierdes todo el día al respirar, sudar y orinar, así que conviene reponerla poco a poco.</p>
+  <p>Los 2 litros diarios son una referencia general. Puedes necesitar más con calor o ejercicio, y la comida también aporta agua. Si tienes una enfermedad de riñón o de corazón, pregunta a tu médico cuánta te conviene.</p>
+  <h3>Últimos 7 días</h3>
+  <ul id="agHist"></ul>
+</section>
+<div class="app" id="cal">
   <h1 id="tit" class="sr"></h1>
   <div id="leg" class="leg" aria-label="Leyenda de colores"></div>
   <div class="bar">
+    <button class="mb" aria-label="Abrir menú">☰</button>
     <button class="nav" id="prev" aria-label="Anterior">‹</button>
     <button class="nav" id="next" aria-label="Siguiente">›</button>
     <select id="selM" aria-label="Mes"></select>
@@ -479,7 +517,7 @@ $("eV").onclick=function(){
   if(pp&&pp.allowsFeature&&!pp.allowsFeature("microphone")){say("Esta página está incrustada en otra y el micrófono está bloqueado desde fuera. Descarga el archivo o abre la app instalada para dictar.");return}
   startV()};
 
-document.onkeydown=function(e){if(e.key=="Escape"){closeN();return}if($("ov").className=="on"||/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName))return;if(e.key=="Enter"&&e.target.classList&&e.target.classList.contains("d")){e.target.click();return}if(e.key=="ArrowLeft")go(-1);if(e.key=="ArrowRight")go(1)};
+document.onkeydown=function(e){if(vista=="agua"||!$("menu").hidden){if(e.key=="Escape")stepBack();return}if(e.key=="Escape"){closeN();return}if($("ov").className=="on"||/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName))return;if(e.key=="Enter"&&e.target.classList&&e.target.classList.contains("d")){e.target.click();return}if(e.key=="ArrowLeft")go(-1);if(e.key=="ArrowRight")go(1)};
 /* ---- avisos por anotación ---- */
 function buildAlerts(){
   var r=[],now=Date.now(),dd,D,Y,M,d;
@@ -500,8 +538,31 @@ async function nativeSync(){
   await LN.schedule({notifications:its.map(function(a){return{id:hid(a.id),title:a.title,body:a.body,schedule:{at:new Date(a.t),allowWhileIdle:true}}})});
   try{var e=await LN.checkExactNotificationSetting();if(e.exact_alarm!="granted"&&!ld("calendario-exacto",0)){sv("calendario-exacto",1);toast("Para que los avisos suenen a su hora, permite «Alarmas y recordatorios» a la app.");await LN.changeExactNotificationSetting()}}catch(x){}}
 function schedSync(){if(!LN)return;clearTimeout(syncT);syncT=setTimeout(function(){nativeSync().catch(function(){})},1500)}
+/* ---- menú y agua ---- */
+var META=2000,vista="cal";
+function menu(o){$("menu").hidden=$("mbg").hidden=!o}
+function ir(v){vista=v;$("cal").hidden=v!="cal";$("agua").hidden=v!="agua";$("mCal").className=v=="cal"?"on":"";$("mAg").className=v=="agua"?"on":"";menu(false);if(v=="agua")agua();window.scrollTo(0,0)}
+function dk(n){var D=new Date();D.setDate(D.getDate()-n);return iso(D.getFullYear(),D.getMonth(),D.getDate())}
+function suma(a){return(a||[]).reduce(function(x,y){return x+y},0)}
+function lit(ml){return(ml/1000).toLocaleString("es-ES",{maximumFractionDigits:2})+" L"}
+function agua(){var r=ld("calendario-agua",{}),h=r[dk(0)]||[],t=suma(h),f=Math.min(t/META,1),i,o="";
+  $("agNivel").setAttribute("y",120-116*f);
+  $("agNum").textContent=lit(t)+" de 2 L";
+  $("agMsg").textContent=t>=META?"Objetivo de hoy cumplido 🎉":"Te faltan "+lit(META-t)+" · "+h.length+(h.length==1?" toma":" tomas");
+  $("agUndo").disabled=!h.length;
+  for(i=0;i<7;i++){var v=suma(r[dk(i)]);o+="<li><span>"+(i==0?"Hoy":i==1?"Ayer":dk(i).split("-").reverse().join("/"))+"</span><span>"+lit(v)+(v>=META?" ✅":"")+"</span></li>"}
+  $("agHist").innerHTML=o}
+function beber(ml){var r=ld("calendario-agua",{}),k=dk(0);(r[k]=r[k]||[]).push(ml);sv("calendario-agua",r);agua()}
+[].forEach.call(document.querySelectorAll(".mb"),function(b){b.onclick=function(){menu(true)}});
+$("mbg").onclick=function(){menu(false)};$("mCal").onclick=function(){ir("cal")};$("mAg").onclick=function(){ir("agua")};
+[].forEach.call(document.querySelectorAll("[data-ml]"),function(b){b.onclick=function(){beber(+b.getAttribute("data-ml"))}});
+$("agAdd").onclick=function(){var v=Math.round(+$("agOtro").value);if(v>0&&v<=2000){beber(v);$("agOtro").value=""}else $("agMsg").textContent="Escribe una cantidad entre 1 y 2000 ml."};
+$("agUndo").onclick=function(){var r=ld("calendario-agua",{}),h=r[dk(0)];if(h){h.pop();sv("calendario-agua",r);agua()}};
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&vista=="agua")agua()});
 /* ---- botón Atrás ---- */
 function stepBack(){
+  if(!$("menu").hidden){menu(false);return true}
+  if($("ov").className!="on"&&vista=="agua"){ir("cal");return true}
   if($("ov").className=="on"){if(!$("vE").hidden)backD();else closeN();return true}
   if(mode=="anio"){mode="mes";render();return true}
   if(inR&&(y!=TY||m!=TM)){y=TY;m=TM;render();return true}
