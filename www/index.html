@@ -231,6 +231,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .capa{transform-box:fill-box;transform-origin:100% 0;animation:capa 1s ease-in-out infinite alternate}
 @keyframes capa{to{rotate:9deg}}
 @media (prefers-reduced-motion:reduce){.tw,.gira,.chispa,.paso,.pata,.capa{animation:none!important}}
+#cal .bar:has(#selM){flex-wrap:nowrap;gap:4px}
+#cal .bar:has(#selM)>button{width:40px;flex:none}
+#cal #selM{font-size:20px;min-width:0;flex:0 1 auto}
 </style>
 </head>
 <body>
@@ -723,11 +726,16 @@ $("mUp").onclick=async function(){var b=this;
   if(upUrl){window.open(upUrl,"_blank");return}
   if(!BUILD){toast("Solo funciona en la app compilada en GitHub.");return}
   b.textContent="Buscando…";
-  try{var q=await fetch("https://api.github.com/repos/"+REPO+"/releases/latest",{cache:"no-store"});if(!q.ok)throw 0;
-    var j=await q.json(),n=+String(j.tag_name).replace("apk-",""),a=(j.assets||[]).filter(function(x){return/\.apk$/.test(x.name)})[0];
-    if(n>BUILD&&a){upUrl=a.browser_download_url;b.textContent="⬇️ Descargar versión "+n;return}
+  var st=0;
+  try{var u="https://api.github.com/repos/"+REPO+"/releases/latest",H=NATIVE&&plug("CapacitorHttp"),j;
+    if(H){var r=await H.request({url:u,method:"GET",headers:{Accept:"application/vnd.github+json","User-Agent":"calendario-app"},connectTimeout:15000,readTimeout:15000});st=r.status;j=typeof r.data=="string"?JSON.parse(r.data):r.data}
+    else{var q=await fetch(u,{cache:"no-store"});st=q.status;j=await q.json()}
+    if(st!=200)throw 0;
+    var n=+String(j.tag_name).replace("apk-",""),f=(j.assets||[]).filter(function(x){return/\.apk$/.test(x.name)})[0];
+    if(n>BUILD&&f){upUrl=f.browser_download_url;b.textContent="⬇️ Descargar versión "+n;return}
     b.textContent="✅ Ya tienes la última ("+BUILD+")"}
-  catch(e){b.textContent="🔄 Buscar actualización";toast("No he podido consultar GitHub.")}};
+  catch(e){b.textContent="🔄 Buscar actualización";
+    toast(st==404?"Error 404: GitHub no muestra versiones en "+REPO+". Revisa que sea público y tenga Releases.":st==403||st==429?"GitHub limita las consultas. Prueba dentro de una hora.":st?"GitHub ha respondido con el error "+st+".":"Sin conexión con GitHub. Revisa internet.")}};
 /* ---- botón Atrás ---- */
 function stepBack(){
   if(!$("menu").hidden){menu(false);return true}
