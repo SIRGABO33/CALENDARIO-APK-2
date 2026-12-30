@@ -366,6 +366,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
     <div class="msg" id="eAh"></div>
     <div class="fld">Color de fondo<div class="pal" id="ePal"></div></div>
     <label class="fld" id="eNw" hidden><span id="eNl"></span><input id="eN" maxlength="40" placeholder="Ej.: Examen"></label>
+    <button id="eWa" style="width:100%;margin-bottom:8px;background:#1f8f4e;color:#fff;border-color:#1f8f4e">💬 Recordar por WhatsApp</button>
     <div class="acts"><button id="eS" class="pri">Guardar</button><button id="eX">Borrar</button><span class="sp"></span><button id="eB">Cancelar</button></div>
   </div>
   <div id="vC" hidden>
@@ -736,6 +737,11 @@ $("mUp").onclick=async function(){var b=this;
     b.textContent="✅ Ya tienes la última ("+BUILD+")"}
   catch(e){b.textContent="🔄 Buscar actualización";
     toast(st==404?"Error 404: GitHub no muestra versiones en "+REPO+". Revisa que sea público y tenga Releases.":st==403||st==429?"GitHub limita las consultas. Prueba dentro de una hora.":st?"GitHub ha respondido con el error "+st+".":"Sin conexión con GitHub. Revisa internet.")}};
+$("eWa").onclick=function(){var tx=$("eT").value.trim(),dt=$("eD").value,h=+$("eH").value;
+  if(!tx||!dt){say("Escribe el texto y la fecha antes de enviar el recordatorio.");return}
+  var f=new Date(dt+"T12:00"),o=$("eH").options[$("eH").selectedIndex];
+  var msg="⏰ Recordatorio: "+tx+"\n📅 "+WD[f.getDay()]+" "+f.getDate()+" de "+MES[f.getMonth()]+" de "+f.getFullYear()+(h>=0?"\n🕒 "+o.textContent:"");
+  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank")};
 /* ---- botón Atrás ---- */
 function stepBack(){
   if(!$("menu").hidden){menu(false);return true}
