@@ -234,6 +234,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #cal .bar:has(#selM){flex-wrap:nowrap;gap:4px}
 #cal .bar:has(#selM)>button{width:40px;flex:none}
 #cal #selM{font-size:20px;min-width:0;flex:0 1 auto}
+.pg input,.pg select,.pg textarea{width:100%;box-sizing:border-box;margin-bottom:8px;font-size:16px}
+.res{display:block;width:100%;text-align:left;margin-bottom:6px;min-height:52px}
+#dW{width:100%;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -243,6 +246,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   <button id="mCal" class="on">📅 Calendario</button>
   <button id="mAg">💧 Bebe agua</button>
   <button id="mTi">🌤️ Tiempo</button>
+  <button id="mBu">🔎 Buscar y próximos</button>
+  <button id="mAj">⚙️ Festivos y copia</button>
   <button id="mUp">🔄 Buscar actualización</button>
 </nav>
 <section id="agua" class="app" hidden>
@@ -276,6 +281,23 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   <p id="tiMsg" aria-live="polite"></p>
   <div id="tiDias"></div>
   <p>Fuente: © AEMET</p>
+</section>
+<section id="buscar" class="app pg" hidden>
+  <div class="bar"><button class="mb" aria-label="Abrir menú">☰</button><h2>Buscar</h2></div>
+  <input id="bq" type="search" placeholder="Ej.: dentista" aria-label="Buscar anotaciones">
+  <div id="bres"></div>
+</section>
+<section id="aj" class="app pg" hidden>
+  <div class="bar"><button class="mb" aria-label="Abrir menú">☰</button><h2>Ajustes</h2></div>
+  <h3>Festivos</h3>
+  <select id="com" aria-label="Comunidad"><option value="">Solo nacionales</option><option>Andalucía</option><option>Aragón</option><option>Asturias</option><option>Baleares</option><option>Canarias</option><option>Cantabria</option><option>Castilla-La Mancha</option><option>Castilla y León</option><option>Cataluña</option><option>Ceuta</option><option>Comunidad Valenciana</option><option>Extremadura</option><option>Galicia</option><option>La Rioja</option><option>Madrid</option><option>Melilla</option><option>Navarra</option><option>País Vasco</option><option>Región de Murcia</option></select>
+  <p>Se añade el día de tu comunidad. Los demás cambian cada año: añádelos abajo junto a los locales.</p>
+  <input id="locF" type="date" aria-label="Fecha del festivo"><input id="locN" placeholder="Nombre del festivo" maxlength="40"><button id="locOk" class="res">Añadir festivo</button>
+  <div id="locL"></div>
+  <h3>Copia de seguridad</h3>
+  <button id="exp" class="res">📤 Copiar mis datos</button>
+  <p>Pégalos en un chat contigo mismo o en una nota. Para recuperarlos, pégalos aquí:</p>
+  <textarea id="imp" rows="4" aria-label="Copia de seguridad"></textarea><button id="impOk" class="res">📥 Restaurar copia</button>
 </section>
 <div class="app" id="cal">
   <svg id="reyes" viewBox="0 0 360 150" role="img" aria-label="Los Reyes Magos siguen la estrella" hidden>
@@ -352,7 +374,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <path d="M37 5Q39 -3 47 1" stroke="#327a32" stroke-width="4.5" fill="none" stroke-linecap="round"/>
 <g class="dGl"><path d="M23 27l7-10 7 10zM43 27l7-10 7 10z" fill="#ffe27a" stroke="#2a1646" stroke-width="2" stroke-linejoin="round"/><path d="M21 38Q40 56 59 38L54 36 49 42 44 36 40 43 36 36 31 42 26 36z" fill="#ffe27a" stroke="#2a1646" stroke-width="2" stroke-linejoin="round"/></g></g>
 </g></svg><div class="ht"><b class="hwl">¡Feliz Halloween!</b><span class="hs">31 DE OCTUBRE</span></div></div>
-  <div id="vD"><button id="dTiempo">🌤️ Ver el tiempo de este día</button><div id="ovH" class="hrs"></div><div class="acts"><span class="sp"></span><button id="ovC">Cerrar</button></div></div>
+  <div id="vD"><button id="dW" hidden></button><button id="dTiempo">🌤️ Ver el tiempo de este día</button><div id="ovH" class="hrs"></div><div class="acts"><span class="sp"></span><button id="ovC">Cerrar</button></div></div>
   <div id="vE" hidden>
     <div class="seg" role="group" aria-label="Tipo de anotación"><button id="tn">📝 Nota</button><button id="te">📌 Evento</button><button id="tc">🎂 Cumpleaños</button></div>
     <div class="fld"><label for="eT">Texto</label><div class="row"><input id="eT" maxlength="200" autocomplete="off"><button id="eV" aria-label="Dictar" aria-pressed="false">🎤</button></div></div>
@@ -411,6 +433,9 @@ function easter(Y){var a=Y%19,b=Math.floor(Y/100),c=Y%100,d=Math.floor(b/4),e=b%
 function hol(Y){if(cache[Y])return cache[Y];
   var H={"0-1":"Año Nuevo","0-6":"Epifanía del Señor","4-1":"Fiesta del Trabajo","7-15":"Asunción de la Virgen","9-12":"Fiesta Nacional de España","10-1":"Todos los Santos","11-6":"Día de la Constitución","11-8":"Inmaculada Concepción","11-25":"Navidad"};
   var e=easter(Y);e.setDate(e.getDate()-2);H[e.getMonth()+"-"+e.getDate()]="Viernes Santo";
+  var C={"Andalucía":["1-28"],"Aragón":["3-23"],"Asturias":["8-8"],"Baleares":["2-1"],"Canarias":["4-30"],"Cantabria":["6-28","8-15"],"Castilla-La Mancha":["4-31"],"Castilla y León":["3-23"],"Cataluña":["5-24","8-11"],"Ceuta":["8-2"],"Comunidad Valenciana":["9-9"],"Extremadura":["8-8"],"Galicia":["6-25"],"La Rioja":["5-9"],"Madrid":["4-2"],"Melilla":["8-17"],"Navarra":["11-3"],"País Vasco":["6-25"],"Región de Murcia":["5-9"]},c=ld("calendario-comunidad","");
+  (C[c]||[]).forEach(function(k){H[k]="Festivo de "+c});
+  ld("calendario-locales",[]).forEach(function(l){var f=l.f.split("-");if(+f[0]==Y)H[(f[1]-1)+"-"+ +f[2]]=l.n});
   return cache[Y]=H}
 function isoWeek(d){var x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-n);var s=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-s)/864e5+1)/7)}
 function gta(Y,M,d){return Y==2026&&M==10&&d==19&&Date.now()<=new Date(2026,10,19,23,59,59).getTime()}
@@ -506,7 +531,7 @@ function go(dx){
 function say(s){$("ovM").textContent=s}
 function show(w){["vD","vE","vC","vV"].forEach(function(k){$(k).hidden=k!=w});say("");stopV()}
 function setT(a){$("ovT").textContent=a;$("ovF").style.display="none";$("ovA").innerHTML="";$("gtab").hidden=true;$("hwb").hidden=true}
-function dayHead(){var f=hol(y)[m+"-"+cur];$("ovT").textContent=WD[new Date(y,m,cur).getDay()]+", "+cur+" de "+MES[m]+" de "+y;$("ovF").textContent=f||"";$("ovF").style.display=f?"":"none";$("ovA").innerHTML=evs(y,m,cur).map(function(q){return'<span class="tg">'+q.i+' '+q.t+'</span>'}).join("");$("gtab").hidden=!gta(y,m,cur);$("hwb").hidden=!hal(y,m,cur)}
+function dayHead(){var f=hol(y)[m+"-"+cur];$("ovT").textContent=WD[new Date(y,m,cur).getDay()]+", "+cur+" de "+MES[m]+" de "+y;$("ovF").textContent=f||"";$("ovF").style.display=f?"":"none";$("ovA").innerHTML=evs(y,m,cur).map(function(q){return'<span class="tg">'+q.i+' '+q.t+'</span>'}).join("");$("gtab").hidden=!gta(y,m,cur);$("hwb").hidden=!hal(y,m,cur);verW(true)}
 function buildH(){
   var L=dayIt(y,m,cur),s="",h,fh=7,fnd=false;
   for(h=-1;h<24;h++){
@@ -521,7 +546,7 @@ function backD(){dayHead();show("vD");sc(buildH());selD(fd0)}
 function closeN(){var was=$("ov").className=="on";stopV();if(hs){hs=0;try{history.back()}catch(e){}}selD(0);say("");$("ov").className="";document.querySelector(".app").inert=false;
   if(was&&fd0&&mode=="mes"){var c=document.querySelector('#view .d[data-d="'+fd0+'"]');if(c)c.focus({preventScroll:true})}fd0=0}
 /* ---- editor ---- */
-function setType(k){et=k;["n","e","c"].forEach(function(q){$("t"+q).className=q==k?"on":""})}
+function setType(k){et=k;$("eWa").textContent=k=="c"?"💬 Felicitar por WhatsApp":"💬 Recordar por WhatsApp";["n","e","c"].forEach(function(q){$("t"+q).className=q==k?"on":""})}
 function pick(c,init){
   ecol=c;
   [].forEach.call($("ePal").children,function(b){var q=b.getAttribute("data-c"),on=q==c;b.className="sw"+(q==""?" none":"")+(on?" on":"");b.setAttribute("aria-pressed",on?"true":"false")});
@@ -642,7 +667,7 @@ function schedSync(){if(!LN)return;clearTimeout(syncT);syncT=setTimeout(function
 /* ---- menú y agua ---- */
 var META=2000,vista="cal";
 function menu(o){$("menu").hidden=$("mbg").hidden=!o}
-function ir(v){vista=v;[["cal","cal","mCal"],["agua","agua","mAg"],["tiempo","tiempo","mTi"]].forEach(function(x){$(x[1]).hidden=v!=x[0];$(x[2]).className=v==x[0]?"on":""});menu(false);if(v=="agua"){agua();pintaAviso();di(0)}if(v=="tiempo")tiempo();window.scrollTo(0,0)}
+function ir(v){vista=v;[["cal","mCal"],["agua","mAg"],["tiempo","mTi"],["buscar","mBu"],["aj","mAj"]].forEach(function(x){$(x[0]).hidden=v!=x[0];$(x[1]).className=v==x[0]?"on":""});menu(false);if(v=="agua"){agua();pintaAviso();di(0)}if(v=="tiempo")tiempo();if(v=="buscar")busca();if(v=="aj")ajustes();window.scrollTo(0,0)}
 function dk(n){var D=new Date();D.setDate(D.getDate()-n);return iso(D.getFullYear(),D.getMonth(),D.getDate())}
 function suma(a){return(a||[]).reduce(function(x,y){return x+y},0)}
 function lit(ml){return(ml/1000).toLocaleString("es-ES",{maximumFractionDigits:2})+" L"}
@@ -740,8 +765,36 @@ $("mUp").onclick=async function(){var b=this;
 $("eWa").onclick=function(){var tx=$("eT").value.trim(),dt=$("eD").value,h=+$("eH").value;
   if(!tx||!dt){say("Escribe el texto y la fecha antes de enviar el recordatorio.");return}
   var f=new Date(dt+"T12:00"),o=$("eH").options[$("eH").selectedIndex];
-  var msg="⏰ Recordatorio: "+tx+"\n📅 "+WD[f.getDay()]+" "+f.getDate()+" de "+MES[f.getMonth()]+" de "+f.getFullYear()+(h>=0?"\n🕒 "+o.textContent:"");
+  var msg=et=="c"?"🎂 ¡Feliz cumpleaños! 🎉 Que pases un día genial.":"⏰ Recordatorio: "+tx+"\n📅 "+WD[f.getDay()]+" "+f.getDate()+" de "+MES[f.getMonth()]+" de "+f.getFullYear()+(h>=0?"\n🕒 "+o.textContent:"");
   window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank")};
+/* ---- tiempo del día ---- */
+function verW(pide){var c=ld("calendario-tiempo-datos",null),f=iso(y,m,cur),D=c&&c.cod==ld("calendario-tiempo-muni","")&&c.dias.filter(function(x){return x.f==f})[0],b=$("dW");
+  b.hidden=!D;if(D)b.textContent=icono(D.cielo)+" "+c.nombre+": "+D.min+"° / "+D.max+"°"+(D.lluvia==null?"":" · ☔ "+D.lluvia+"%");
+  if(pide&&c&&Date.now()-c.t>18e5)tiempo().then(function(){verW()})}
+$("dW").onclick=function(){$("dTiempo").onclick()};
+/* ---- buscar y próximos ---- */
+function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function proxima(it){var i,D=new Date();D.setHours(12,0,0,0);for(i=0;i<=366;i++){if(occ(it,D.getFullYear(),D.getMonth(),D.getDate()))return{d:D,n:i};D.setDate(D.getDate()+1)}return null}
+function busca(){var q=norm($("bq").value.trim()),L=IT.filter(function(it){return!q||norm(it.text).indexOf(q)>=0}).map(function(it){return{it:it,p:proxima(it)}});
+  if(!q)L=L.filter(function(x){return x.p&&x.p.n<=(x.it.type=="c"?30:7)});
+  L.sort(function(a,b){return(a.p?a.p.n:999)-(b.p?b.p.n:999)});
+  $("bres").innerHTML=(q?"":"<h3>Próximos</h3>")+(L.map(function(x){var d=x.p?x.p.d:pd(x.it.date);
+    return'<button class="res" data-f="'+iso(d.getFullYear(),d.getMonth(),d.getDate())+'">'+(x.it.em||IC[x.it.type])+" "+esc(x.it.text)+"<br><small>"+d.getDate()+" de "+MES[d.getMonth()]+" de "+d.getFullYear()+(x.p?" · "+(x.p.n==0?"hoy":x.p.n==1?"mañana":"faltan "+x.p.n+" días"):"")+"</small></button>"}).join("")||"<p>"+(q?"No hay resultados.":"Nada en los próximos días.")+"</p>")}
+$("bq").oninput=busca;
+$("bres").onclick=function(e){var b=e.target.closest("[data-f]");if(!b)return;var d=pd(b.getAttribute("data-f"));y=d.getFullYear();m=d.getMonth();mode="mes";ir("cal");render();openN(d.getDate())};
+/* ---- ajustes ---- */
+function ajustes(){$("com").value=ld("calendario-comunidad","");
+  $("locL").innerHTML=ld("calendario-locales",[]).map(function(l,i){return'<button class="res" data-i="'+i+'">'+l.f.split("-").reverse().join("/")+" "+esc(l.n)+" ✕</button>"}).join("")}
+function festivos(){cache={};render();ajustes()}
+$("com").onchange=function(){sv("calendario-comunidad",this.value);festivos()};
+$("locOk").onclick=function(){var f=$("locF").value;if(!f){toast("Elige la fecha.");return}var L=ld("calendario-locales",[]);L.push({f:f,n:$("locN").value.trim()||"Fiesta local"});sv("calendario-locales",L);$("locN").value="";festivos()};
+$("locL").onclick=function(e){var b=e.target.closest("[data-i]");if(!b)return;var L=ld("calendario-locales",[]);L.splice(+b.getAttribute("data-i"),1);sv("calendario-locales",L);festivos()};
+$("exp").onclick=function(){var o={},i,k;for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(/^calendario-/.test(k)&&k!="calendario-tiempo-datos")o[k]=localStorage.getItem(k)}
+  var t=JSON.stringify(o),a=$("imp");a.value=t;
+  navigator.clipboard.writeText(t).then(function(){toast("Copiado. Pégalo en un sitio seguro.")},function(){a.select();toast("Mantén pulsado el texto del recuadro y cópialo.")})};
+$("impOk").onclick=function(){var o,k;try{o=JSON.parse($("imp").value);if(!Array.isArray(JSON.parse(o["calendario-items"])))throw 0}catch(e){toast("Esa copia no es válida o está incompleta.");return}
+  if(!confirm("Se sustituirán los datos actuales por los de la copia. ¿Seguir?"))return;
+  for(k in o)if(/^calendario-/.test(k))localStorage.setItem(k,o[k]);schedSync();setTimeout(function(){location.reload()},2000)};
 /* ---- botón Atrás ---- */
 function stepBack(){
   if(!$("menu").hidden){menu(false);return true}
