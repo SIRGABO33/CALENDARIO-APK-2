@@ -196,6 +196,19 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .vas button{min-height:60px}
 #agHist{padding:0;list-style:none}
 #agHist li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+#gota{animation:flota 3s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-6px)}}
+.ojo{transform-box:fill-box;transform-origin:center;animation:parpadeo 4s infinite}
+@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#boca{transform-box:fill-box;transform-origin:center}
+.habla #boca{animation:hablar .3s infinite alternate}
+@keyframes hablar{from{transform:scaleY(.25)}to{transform:scaleY(1.2)}}
+#bocadillo{display:block;width:100%;min-height:96px;border:2px solid #1d8fe1;margin-bottom:12px}
+#reyes{display:block;width:100%;border-radius:16px;margin-bottom:10px}
+#fugaz{animation:fugaz 2.4s ease-in-out infinite alternate}
+@keyframes fugaz{to{transform:translate(8px,-4px);opacity:.75}}
+#reyesG{transition:transform 1.5s}
+@media (prefers-reduced-motion:reduce){#gota,.ojo,#boca,#fugaz{animation:none!important}}
 </style>
 </head>
 <body>
@@ -209,7 +222,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   <div class="bar"><button class="mb" aria-label="Abrir menú">☰</button><h2>Bebe agua</h2></div>
   <svg id="gota" viewBox="0 0 100 124" aria-hidden="true"><clipPath id="gc"><path d="M50 4C50 4 12 52 12 82a38 38 0 0 0 76 0C88 52 50 4 50 4Z"/></clipPath>
     <rect id="agNivel" x="0" y="120" width="100" height="124" fill="currentColor" clip-path="url(#gc)"/>
-    <path d="M50 4C50 4 12 52 12 82a38 38 0 0 0 76 0C88 52 50 4 50 4Z" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    <path d="M50 4C50 4 12 52 12 82a38 38 0 0 0 76 0C88 52 50 4 50 4Z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <g class="ojo"><ellipse cx="37" cy="68" rx="8" ry="10" fill="#fff" stroke="#0b2e4a"/><circle cx="38" cy="70" r="4" fill="#0b2e4a"/></g>
+    <g class="ojo"><ellipse cx="63" cy="68" rx="8" ry="10" fill="#fff" stroke="#0b2e4a"/><circle cx="62" cy="70" r="4" fill="#0b2e4a"/></g>
+    <path id="boca" d="M37 88Q50 108 63 88Z" fill="#0b2e4a" stroke="#fff" stroke-width="2"/></svg>
+  <button id="bocadillo" aria-live="polite"></button>
   <p id="agNum" aria-live="polite"></p>
   <p id="agMsg"></p>
   <div class="vas">
@@ -218,13 +235,19 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   </div>
   <div class="bar"><input id="agOtro" type="number" inputmode="numeric" min="1" max="2000" placeholder="Otra cantidad (ml)" aria-label="Otra cantidad en mililitros" style="flex:1;min-width:0"><button id="agAdd">Añadir</button></div>
   <div class="bar"><button id="agUndo">Deshacer último</button></div>
-  <h3>Por qué hidratarte</h3>
-  <p>El agua ayuda a regular la temperatura, transportar nutrientes, eliminar desechos por los riñones, lubricar las articulaciones y mantener la concentración. La pierdes todo el día al respirar, sudar y orinar, así que conviene reponerla poco a poco.</p>
-  <p>Los 2 litros diarios son una referencia general. Puedes necesitar más con calor o ejercicio, y la comida también aporta agua. Si tienes una enfermedad de riñón o de corazón, pregunta a tu médico cuánta te conviene.</p>
+  <h3>Aviso de la noche</h3>
+  <div class="bar"><select id="agHora" aria-label="Hora del aviso"><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option></select><button id="agAviso"></button></div>
+  <p>Los 2 litros son una referencia general. Con calor o ejercicio puedes necesitar más. Si tienes una enfermedad de riñón o de corazón, pregunta a tu médico.</p>
   <h3>Últimos 7 días</h3>
   <ul id="agHist"></ul>
 </section>
 <div class="app" id="cal">
+  <svg id="reyes" viewBox="0 0 360 130" role="img" hidden><rect width="360" height="130" fill="#121a44"/>
+    <g fill="#fff"><circle cx="30" cy="20" r="1.5"/><circle cx="90" cy="35" r="1"/><circle cx="150" cy="15" r="1.5"/><circle cx="210" cy="40" r="1"/><circle cx="345" cy="65" r="1.5"/><circle cx="60" cy="55" r="1"/></g>
+    <g id="fugaz"><path d="M250 58L316 30" stroke="#ffe27a" stroke-width="4" stroke-linecap="round" opacity=".6"/><text x="306" y="42" font-size="34" fill="#ffd93b">★</text></g>
+    <path d="M0 108Q90 85 180 105T360 100V130H0Z" fill="#c99a55"/>
+    <g id="reyesG" font-size="27"><text x="4" y="105">🐫</text><text x="40" y="105">🐫</text><text x="76" y="105">🐫</text><g font-size="16"><text x="10" y="80">🤴🏻</text><text x="46" y="80">🤴🏼</text><text x="82" y="80">🤴🏿</text></g></g>
+    <text id="reyesT" x="180" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#2b1a05"></text></svg>
   <h1 id="tit" class="sr"></h1>
   <div id="leg" class="leg" aria-label="Leyenda de colores"></div>
   <div class="bar">
@@ -374,7 +397,7 @@ function astro(Y){
   return AS[Y]=R}
 function evs(Y,M,d){var A=astro(Y),k=M+"-"+d,r=[];if(A.s[k])r.push(A.s[k]);if(A.t[k])r.push(A.t[k]);if(A.m[k])r.push(A.m[k]);return r}
 function selD(d){var o=document.querySelector("#view .d.sel");if(o)o.classList.remove("sel");if(d){var c=document.querySelector('#view .d[data-d="'+d+'"]');if(c)c.classList.add("sel")}}
-function render(){
+function render(){reyes();
   $("selM").value=m;$("selY").value=y;
   $("bMes").className=mode=="mes"?"on":"";$("bAnio").className=mode=="anio"?"on":"";
   $("selM").style.display=mode=="mes"?"":"none";
@@ -528,9 +551,15 @@ function buildAlerts(){
       it.al.forEach(function(mn){var t=ev-mn*6e4;if(t<now-3e5)return;
         r.push({id:it.id+"_"+iso(Y,M,d)+"_"+mn,t:t,title:(it.em||IC[it.type])+" "+it.text,body:(mn==0?"Ahora":"En "+LL[mn])+" · "+when})})})}
   return r}
+function avisosAgua(){var a=ld("calendario-agua-aviso",{on:false,h:20}),r=ld("calendario-agua",{}),o=[],i,D,k,f;
+  if(!a.on)return o;
+  for(i=0;i<14;i++){D=new Date();D.setDate(D.getDate()+i);D.setHours(a.h,0,0,0);k=iso(D.getFullYear(),D.getMonth(),D.getDate());
+    f=2000-(r[k]||[]).reduce(function(x,y){return x+y},0);
+    if(f>0)o.push({id:"agua_"+k,t:D.getTime(),title:"💧 Bebe agua",body:"Te faltan "+(f/1000).toLocaleString("es-ES")+" L para llegar a los 2 L de hoy."})}
+  return o}
 function hid(s){var x=0;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))|0;return Math.abs(x)%2147000000+1}
 async function nativeSync(){
-  var its=buildAlerts().filter(function(a){return a.t>Date.now()+3000}).sort(function(a,b){return a.t-b.t}).slice(0,100);
+  var its=buildAlerts().concat(avisosAgua()).filter(function(a){return a.t>Date.now()+3000}).sort(function(a,b){return a.t-b.t}).slice(0,100);
   var p=await LN.checkPermissions();
   if(p.display!="granted"){if(!its.length)return;p=await LN.requestPermissions();if(p.display!="granted"){toast("Activa las notificaciones de la app en los ajustes del móvil para recibir los avisos.");return}}
   var pe=await LN.getPending();if(pe.notifications&&pe.notifications.length)await LN.cancel({notifications:pe.notifications});
@@ -541,10 +570,20 @@ function schedSync(){if(!LN)return;clearTimeout(syncT);syncT=setTimeout(function
 /* ---- menú y agua ---- */
 var META=2000,vista="cal";
 function menu(o){$("menu").hidden=$("mbg").hidden=!o}
-function ir(v){vista=v;$("cal").hidden=v!="cal";$("agua").hidden=v!="agua";$("mCal").className=v=="cal"?"on":"";$("mAg").className=v=="agua"?"on":"";menu(false);if(v=="agua")agua();window.scrollTo(0,0)}
+function ir(v){vista=v;$("cal").hidden=v!="cal";$("agua").hidden=v!="agua";$("mCal").className=v=="cal"?"on":"";$("mAg").className=v=="agua"?"on":"";menu(false);if(v=="agua"){agua();pintaAviso();di(0)}window.scrollTo(0,0)}
 function dk(n){var D=new Date();D.setDate(D.getDate()-n);return iso(D.getFullYear(),D.getMonth(),D.getDate())}
 function suma(a){return(a||[]).reduce(function(x,y){return x+y},0)}
 function lit(ml){return(ml/1000).toLocaleString("es-ES",{maximumFractionDigits:2})+" L"}
+var FRASES=["¡Hola! Soy Gotita 💧 Tócame y te cuento por qué beber agua.","El agua ayuda a tu cuerpo a mantener su temperatura, sobre todo cuando sudas.","Llevo nutrientes por tu cuerpo y ayudo a los riñones a eliminar desechos.","Ayudo a lubricar tus articulaciones.","Si te falta agua puedes notar cansancio, dolor de cabeza o menos concentración.","Bebe poco a poco durante el día, ¡no todo de golpe!"],fr=0,tH,tA;
+function di(i){fr=i%FRASES.length;$("bocadillo").textContent=FRASES[fr];$("gota").classList.add("habla");clearTimeout(tH);clearTimeout(tA);
+  tH=setTimeout(function(){$("gota").classList.remove("habla")},2500);tA=setTimeout(function(){if(vista=="agua"&&!document.hidden)di(fr+1)},7000)}
+function av(){return ld("calendario-agua-aviso",{on:false,h:20})}
+function pintaAviso(){var a=av();$("agHora").value=a.h;$("agAviso").textContent=a.on?"🔕 Quitar aviso":"🔔 Activar aviso"}
+function reyes(){var h=new Date(),hoyR=h.getMonth()==0&&h.getDate()<=6,ver=mode=="mes"&&m==0&&y>=h.getFullYear()+(h.getMonth()?1:0);
+  $("reyes").toggleAttribute("hidden",!(hoyR||ver));
+  var d=h.getMonth()==0?Math.min(h.getDate(),6):1;
+  $("reyesG").style.transform="translateX("+(d-1)*36+"px)";
+  $("reyesT").textContent=d==6?"¡Los Reyes Magos han llegado!":"Faltan "+(6-d)+(d==5?" día":" días")+" para Reyes"}
 function agua(){var r=ld("calendario-agua",{}),h=r[dk(0)]||[],t=suma(h),f=Math.min(t/META,1),i,o="";
   $("agNivel").setAttribute("y",120-116*f);
   $("agNum").textContent=lit(t)+" de 2 L";
@@ -552,13 +591,20 @@ function agua(){var r=ld("calendario-agua",{}),h=r[dk(0)]||[],t=suma(h),f=Math.m
   $("agUndo").disabled=!h.length;
   for(i=0;i<7;i++){var v=suma(r[dk(i)]);o+="<li><span>"+(i==0?"Hoy":i==1?"Ayer":dk(i).split("-").reverse().join("/"))+"</span><span>"+lit(v)+(v>=META?" ✅":"")+"</span></li>"}
   $("agHist").innerHTML=o}
-function beber(ml){var r=ld("calendario-agua",{}),k=dk(0);(r[k]=r[k]||[]).push(ml);sv("calendario-agua",r);agua()}
+function beber(ml){var r=ld("calendario-agua",{}),k=dk(0);(r[k]=r[k]||[]).push(ml);sv("calendario-agua",r);agua();schedSync()}
 [].forEach.call(document.querySelectorAll(".mb"),function(b){b.onclick=function(){menu(true)}});
 $("mbg").onclick=function(){menu(false)};$("mCal").onclick=function(){ir("cal")};$("mAg").onclick=function(){ir("agua")};
 [].forEach.call(document.querySelectorAll("[data-ml]"),function(b){b.onclick=function(){beber(+b.getAttribute("data-ml"))}});
 $("agAdd").onclick=function(){var v=Math.round(+$("agOtro").value);if(v>0&&v<=2000){beber(v);$("agOtro").value=""}else $("agMsg").textContent="Escribe una cantidad entre 1 y 2000 ml."};
-$("agUndo").onclick=function(){var r=ld("calendario-agua",{}),h=r[dk(0)];if(h){h.pop();sv("calendario-agua",r);agua()}};
+$("agUndo").onclick=function(){var r=ld("calendario-agua",{}),h=r[dk(0)];if(h){h.pop();sv("calendario-agua",r);agua();schedSync()}};
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&vista=="agua")agua()});
+$("bocadillo").onclick=$("gota").onclick=function(){di(fr+1)};
+$("agAviso").onclick=async function(){var a=av();a.on=!a.on;
+  if(a.on){if(!LN){toast("Los avisos solo funcionan en la app instalada.");return}
+    var q=await LN.requestPermissions();if(q.display!="granted"){toast("Activa las notificaciones de la app en los ajustes del móvil.");return}}
+  sv("calendario-agua-aviso",a);pintaAviso();schedSync();toast(a.on?"Aviso de agua activado a las "+a.h+":00":"Aviso de agua quitado")};
+$("agHora").onchange=function(){var a=av();a.h=+this.value;sv("calendario-agua-aviso",a);schedSync()};
+document.addEventListener("visibilitychange",reyes);
 /* ---- botón Atrás ---- */
 function stepBack(){
   if(!$("menu").hidden){menu(false);return true}
