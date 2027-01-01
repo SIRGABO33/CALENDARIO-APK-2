@@ -28,3 +28,6 @@ android {
 }
 """)
 print('Firma fija configurada')
+
+with open('android/app/build.gradle', 'a', encoding='utf-8') as g:
+    g.write('\nandroid { defaultConfig { versionName "0.043 (Alfa)" } }\n')
