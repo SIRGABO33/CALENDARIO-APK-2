@@ -246,6 +246,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   <button id="mCal" class="on">📅 Calendario</button>
   <button id="mAg">💧 Bebe agua</button>
   <button id="mTi">🌤️ Tiempo</button>
+  <button id="mGa">⛽ Gasolineras</button>
   <button id="mBu">🔎 Buscar y próximos</button>
   <button id="mAj">⚙️ Festivos y copia</button>
   <button id="mUp">🔄 Buscar actualización</button>
@@ -275,12 +276,25 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </section>
 <section id="tiempo" class="app" hidden>
   <div class="bar"><button class="mb" aria-label="Abrir menú">☰</button><h2>🌤️ Tiempo</h2></div>
-  <select id="tiCap" aria-label="Capital de provincia"><option value="">Elige tu capital…</option><option value="02003">Albacete</option><option value="03014">Alicante</option><option value="04013">Almería</option><option value="05019">Ávila</option><option value="06015">Badajoz</option><option value="08019">Barcelona</option><option value="48020">Bilbao</option><option value="09059">Burgos</option><option value="10037">Cáceres</option><option value="11012">Cádiz</option><option value="12040">Castellón</option><option value="51001">Ceuta</option><option value="13034">Ciudad Real</option><option value="14021">Córdoba</option><option value="15030">A Coruña</option><option value="16078">Cuenca</option><option value="17079">Girona</option><option value="18087">Granada</option><option value="19130">Guadalajara</option><option value="21041">Huelva</option><option value="22125">Huesca</option><option value="23050">Jaén</option><option value="35016">Las Palmas</option><option value="24089">León</option><option value="25120">Lleida</option><option value="26089">Logroño</option><option value="27028">Lugo</option><option value="28079">Madrid</option><option value="29067">Málaga</option><option value="52001">Melilla</option><option value="30030">Murcia</option><option value="32054">Ourense</option><option value="33044">Oviedo</option><option value="34120">Palencia</option><option value="07040">Palma</option><option value="31201">Pamplona</option><option value="36038">Pontevedra</option><option value="37274">Salamanca</option><option value="20069">San Sebastián</option><option value="38038">Santa Cruz de Tenerife</option><option value="39075">Santander</option><option value="40194">Segovia</option><option value="41091">Sevilla</option><option value="42173">Soria</option><option value="43148">Tarragona</option><option value="44216">Teruel</option><option value="45168">Toledo</option><option value="46250">Valencia</option><option value="47186">Valladolid</option><option value="01059">Vitoria</option><option value="49275">Zamora</option><option value="50297">Zaragoza</option></select>
+  <select id="tiProv" aria-label="Provincia"><option value="">Elige la provincia…</option><option value="01">Álava</option><option value="02">Albacete</option><option value="03">Alicante</option><option value="04">Almería</option><option value="33">Asturias</option><option value="05">Ávila</option><option value="06">Badajoz</option><option value="07">Baleares</option><option value="08">Barcelona</option><option value="48">Bizkaia</option><option value="09">Burgos</option><option value="10">Cáceres</option><option value="11">Cádiz</option><option value="39">Cantabria</option><option value="12">Castellón</option><option value="51">Ceuta</option><option value="13">Ciudad Real</option><option value="14">Córdoba</option><option value="15">A Coruña</option><option value="16">Cuenca</option><option value="20">Gipuzkoa</option><option value="17">Girona</option><option value="18">Granada</option><option value="19">Guadalajara</option><option value="21">Huelva</option><option value="22">Huesca</option><option value="23">Jaén</option><option value="24">León</option><option value="25">Lleida</option><option value="27">Lugo</option><option value="28">Madrid</option><option value="29">Málaga</option><option value="52">Melilla</option><option value="30">Murcia</option><option value="31">Navarra</option><option value="32">Ourense</option><option value="34">Palencia</option><option value="35">Las Palmas</option><option value="36">Pontevedra</option><option value="26">La Rioja</option><option value="37">Salamanca</option><option value="38">Santa Cruz de Tenerife</option><option value="40">Segovia</option><option value="41">Sevilla</option><option value="42">Soria</option><option value="43">Tarragona</option><option value="44">Teruel</option><option value="45">Toledo</option><option value="46">Valencia</option><option value="47">Valladolid</option><option value="49">Zamora</option><option value="50">Zaragoza</option></select>
+  <input id="tiLoc" type="search" placeholder="Busca tu localidad" aria-label="Buscar localidad" autocomplete="off">
+  <div id="tiRes"></div>
   <input id="tiOtro" placeholder="¿Otro pueblo? Pega aquí su enlace de AEMET" aria-label="Enlace o código de AEMET">
   <div class="bar"><button id="tiOk">Usar ese pueblo</button><button id="tiRef">↻ Actualizar</button></div>
   <p id="tiMsg" aria-live="polite"></p>
   <div id="tiDias"></div>
   <p>Fuente: © AEMET</p>
+</section>
+<section id="gas" class="app pg" hidden>
+  <div class="bar"><button class="mb" aria-label="Abrir menú">☰</button><h2>⛽ Gasolineras</h2></div>
+  <label>Combustible<select id="gaTipo"><option value="Precio Gasolina 95 E5">Gasolina 95</option><option value="Precio Gasolina 98 E5">Gasolina 98</option><option value="Precio Gasoleo A">Diésel (gasóleo A)</option><option value="Precio Gasoleo Premium">Diésel premium</option><option value="Precio Gases licuados del petróleo">GLP</option><option value="Precio Gas Natural Comprimido">GNC (€/kg)</option></select></label>
+  <label>Distancia máxima en línea recta<select id="gaKm"><option value="2">2 km</option><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option><option value="50">50 km</option></select></label>
+  <label>Precio máximo (€, opcional)<input id="gaMax" type="number" step="0.001" min="0" inputmode="decimal" placeholder="Ej.: 1,550"></label>
+  <label>Ordenar por<select id="gaOrd"><option value="p">Más barata</option><option value="d">Más cercana</option></select></label>
+  <button id="gaOk" class="res">📍 Buscar cerca de mí</button>
+  <p id="gaMsg" aria-live="polite"></p>
+  <div id="gaRes"></div>
+  <p>Fuente: Geoportal de Gasolineras (Ministerio). Los precios pueden cambiar; compruébalos en el surtidor.</p>
 </section>
 <section id="buscar" class="app pg" hidden>
   <div class="bar"><button class="mb" aria-label="Abrir menú">☰</button><h2>Buscar</h2></div>
@@ -667,7 +681,7 @@ function schedSync(){if(!LN)return;clearTimeout(syncT);syncT=setTimeout(function
 /* ---- menú y agua ---- */
 var META=2000,vista="cal";
 function menu(o){$("menu").hidden=$("mbg").hidden=!o}
-function ir(v){vista=v;[["cal","mCal"],["agua","mAg"],["tiempo","mTi"],["buscar","mBu"],["aj","mAj"]].forEach(function(x){$(x[0]).hidden=v!=x[0];$(x[1]).className=v==x[0]?"on":""});menu(false);if(v=="agua"){agua();pintaAviso();di(0)}if(v=="tiempo")tiempo();if(v=="buscar")busca();if(v=="aj")ajustes();window.scrollTo(0,0)}
+function ir(v){vista=v;[["cal","mCal"],["agua","mAg"],["tiempo","mTi"],["buscar","mBu"],["gas","mGa"],["aj","mAj"]].forEach(function(x){$(x[0]).hidden=v!=x[0];$(x[1]).className=v==x[0]?"on":""});menu(false);if(v=="agua"){agua();pintaAviso();di(0)}if(v=="tiempo")tiempo();if(v=="buscar")busca();if(v=="aj")ajustes();if(v=="gas")gaAbre();window.scrollTo(0,0)}
 function dk(n){var D=new Date();D.setDate(D.getDate()-n);return iso(D.getFullYear(),D.getMonth(),D.getDate())}
 function suma(a){return(a||[]).reduce(function(x,y){return x+y},0)}
 function lit(ml){return(ml/1000).toLocaleString("es-ES",{maximumFractionDigits:2})+" L"}
@@ -733,7 +747,7 @@ function pinta(c){var hoy=dk(0),o="",ds=c?c.dias.filter(function(x){return x.f>=
     $("tiMsg").textContent=c.nombre+" · consultado el "+new Date(c.t).toLocaleString("es-ES",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})+(falta?". No hay previsión para el día que has elegido: AEMET solo da los próximos 7 días.":"");
     var e=document.querySelector("#tiDias .sel");if(e)e.scrollIntoView({block:"start"})}}
 async function tiempo(forzar){var cod=ld("calendario-tiempo-muni",""),c=ld("calendario-tiempo-datos",null),n=++tiPide;
-  $("tiCap").value=cod;if(c&&c.cod!=cod)c=null;pinta(c);
+  if(cod&&!$("tiProv").value)$("tiProv").value=cod.slice(0,2);if(c&&c.cod!=cod)c=null;pinta(c);
   if(!cod){$("tiMsg").textContent="Elige dónde quieres ver el tiempo.";return}
   if(c&&!forzar&&Date.now()-c.t<18e5)return;
   $("tiMsg").textContent="Consultando AEMET…";
@@ -742,7 +756,22 @@ async function tiempo(forzar){var cod=ld("calendario-tiempo-muni",""),c=ld("cale
   catch(e){if(n!=tiPide)return;pinta(c);$("tiMsg").textContent="No he podido conectar con AEMET."+(c?" Ves los últimos datos guardados.":" Revisa la conexión y el pueblo elegido.")}}
 function muni(cod){sv("calendario-tiempo-muni",cod);tiempo()}
 $("mTi").onclick=function(){tiSel="";ir("tiempo")};
-$("tiCap").onchange=function(){if(this.value)muni(this.value)};
+$("mBu").onclick=function(){ir("buscar")};
+$("mAj").onclick=function(){ir("aj")};
+var MU=ld("muni-lista",null),muPide=null;
+function cargaMunis(){if(MU)return Promise.resolve(MU);
+  return muPide||(muPide=fetch("https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/municipalities.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    MU=j.objects.municipalities.geometries.map(function(g){return[String(g.id),g.properties.name]});sv("muni-lista",MU);return MU}).catch(function(e){muPide=null;throw e}))}
+function buscaLoc(){var p=$("tiProv").value,q=norm($("tiLoc").value.trim()),r=$("tiRes");
+  if(!p){r.innerHTML=q?"<p>Elige primero la provincia.</p>":"";return}
+  if(!MU)r.innerHTML="<p>Cargando localidades…</p>";
+  cargaMunis().then(function(L){if(p!=$("tiProv").value||q!=norm($("tiLoc").value.trim()))return;
+    var v=L.filter(function(x){return x[0].slice(0,2)==p&&norm(x[1]).indexOf(q)>=0}).sort(function(a,b){return(norm(b[1]).indexOf(q)==0)-(norm(a[1]).indexOf(q)==0)||a[1].localeCompare(b[1],"es")});
+    r.innerHTML=v.slice(0,30).map(function(x){return'<button class="res" data-c="'+x[0]+'">'+esc(x[1])+"</button>"}).join("")+(v.length>30?"<p>Escribe para afinar la búsqueda ("+v.length+" localidades).</p>":v.length?"":"<p>No hay resultados.</p>")},
+  function(){r.innerHTML="<p>No he podido cargar las localidades. Revisa la conexión y vuelve a intentarlo.</p>"})}
+$("tiProv").onchange=function(){$("tiLoc").value="";buscaLoc()};
+$("tiLoc").oninput=buscaLoc;
+$("tiRes").onclick=function(e){var b=e.target.closest("[data-c]");if(!b)return;$("tiLoc").value="";this.innerHTML="";muni(b.getAttribute("data-c"))};
 $("tiOk").onclick=function(){var x=$("tiOtro").value.match(/(?:id|localidad_(?:h_)?|^\s*)(\d{5})(?!\d)/);if(x){$("tiOtro").value="";muni(x[1])}else $("tiMsg").textContent="Pega el enlace de AEMET de tu pueblo (acaba en -id y 5 números)."};
 $("tiRef").onclick=function(){tiempo(true)};
 $("dTiempo").onclick=function(){var f=iso(y,m,cur);closeN();tiSel=f;ir("tiempo")};
@@ -782,6 +811,40 @@ function busca(){var q=norm($("bq").value.trim()),L=IT.filter(function(it){retur
     return'<button class="res" data-f="'+iso(d.getFullYear(),d.getMonth(),d.getDate())+'">'+(x.it.em||IC[x.it.type])+" "+esc(x.it.text)+"<br><small>"+d.getDate()+" de "+MES[d.getMonth()]+" de "+d.getFullYear()+(x.p?" · "+(x.p.n==0?"hoy":x.p.n==1?"mañana":"faltan "+x.p.n+" días"):"")+"</small></button>"}).join("")||"<p>"+(q?"No hay resultados.":"Nada en los próximos días.")+"</p>")}
 $("bq").oninput=busca;
 $("bres").onclick=function(e){var b=e.target.closest("[data-f]");if(!b)return;var d=pd(b.getAttribute("data-f"));y=d.getFullYear();m=d.getMonth();mode="mes";ir("cal");render();openN(d.getDate())};
+/* ---- gasolineras ---- */
+var gaDatos=null,gaPos=null,gaN=0;
+function gaNum(t){return parseFloat(String(t||"").replace(",","."))}
+function gaKmA(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y))}
+async function gaBaja(){if(gaDatos&&gaDatos.dia==dk(0)&&Date.now()-gaDatos.t<36e5)return gaDatos;
+  var hosts=["https://energia.serviciosmin.gob.es","https://sedeaplicaciones.minetur.gob.es"],i,H=NATIVE&&plug("CapacitorHttp"),j;
+  for(i=0;i<hosts.length;i++)try{var u=hosts[i]+"/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/";
+    if(H){var r=await H.request({url:u,method:"GET",headers:{Accept:"application/json"},connectTimeout:20000,readTimeout:60000});if(r.status!=200)throw 0;j=typeof r.data=="string"?JSON.parse(r.data):r.data}
+    else{var q=await fetch(u,{headers:{Accept:"application/json"}});if(!q.ok)throw 0;j=await q.json()}
+    if(!j.ListaEESSPrecio||!j.ListaEESSPrecio.length)throw 0;
+    return gaDatos={t:Date.now(),dia:dk(0),fecha:j.Fecha||"",L:j.ListaEESSPrecio}}catch(e){}
+  throw 0}
+async function gaPosicion(){var G=NATIVE&&plug("Geolocation"),o={enableHighAccuracy:true,timeout:15000,maximumAge:60000},p;
+  if(G){var per=await G.requestPermissions();if(per.location!="granted"&&per.coarseLocation!="granted")throw 0;p=await G.getCurrentPosition(o)}
+  else p=await new Promise(function(ok,no){navigator.geolocation.getCurrentPosition(ok,no,o)});
+  return p.coords}
+function gaPinta(){if(!gaDatos||!gaPos)return;var k=$("gaTipo").value,km=+$("gaKm").value,max=gaNum($("gaMax").value),ord=$("gaOrd").value;
+  var v=gaDatos.L.map(function(e){return{e:e,p:gaNum(e[k]),d:gaKmA(gaPos.latitude,gaPos.longitude,gaNum(e["Latitud"]),gaNum(e["Longitud (WGS84)"]))}})
+    .filter(function(x){return x.p>0&&x.d<=km&&(!(max>0)||x.p<=max)&&x.e["Tipo Venta"]!="R"})
+    .sort(function(a,b){return ord=="p"?a.p-b.p||a.d-b.d:a.d-b.d||a.p-b.p});
+  $("gaMsg").textContent=(v.length?v.length+" gasolineras":"Ninguna gasolinera cumple esos filtros")+" · precios del "+gaDatos.fecha;
+  $("gaRes").innerHTML=v.slice(0,30).map(function(x){var e=x.e;return'<button class="res" data-g="'+gaNum(e["Latitud"])+","+gaNum(e["Longitud (WGS84)"])+'"><b>'+x.p.toFixed(3).replace(".",",")+" € · "+esc(e["Rótulo"])+"</b><br><small>"+x.d.toFixed(1).replace(".",",")+" km · "+esc(e["Dirección"])+", "+esc(e["Municipio"])+"<br>"+esc(e["Horario"]||"")+"</small></button>"}).join("")}
+async function gaBusca(){var n=++gaN;$("gaRes").innerHTML="";
+  $("gaMsg").textContent="Obteniendo tu ubicación…";
+  try{gaPos=await gaPosicion()}catch(e){if(n==gaN)$("gaMsg").textContent="No he podido saber dónde estás. Activa la ubicación y da permiso a la app.";return}
+  $("gaMsg").textContent="Descargando los precios…";
+  try{await gaBaja()}catch(e){if(n==gaN)$("gaMsg").textContent="No he podido descargar los precios. Revisa la conexión e inténtalo más tarde.";return}
+  if(n==gaN)gaPinta()}
+function gaAbre(){var c=ld("calendario-gas",null);if(c){$("gaTipo").value=c.k;$("gaKm").value=c.km;$("gaOrd").value=c.o}
+  if(gaPos)gaBusca()}
+["gaTipo","gaKm","gaOrd","gaMax"].forEach(function(id){$(id).oninput=function(){sv("calendario-gas",{k:$("gaTipo").value,km:$("gaKm").value,o:$("gaOrd").value});gaPinta()}});
+$("mGa").onclick=function(){ir("gas")};
+$("gaOk").onclick=gaBusca;
+$("gaRes").onclick=function(e){var b=e.target.closest("[data-g]");if(b)window.open("https://www.google.com/maps/search/?api=1&query="+b.getAttribute("data-g"),"_blank")};
 /* ---- ajustes ---- */
 function ajustes(){$("com").value=ld("calendario-comunidad","");
   $("locL").innerHTML=ld("calendario-locales",[]).map(function(l,i){return'<button class="res" data-i="'+i+'">'+l.f.split("-").reverse().join("/")+" "+esc(l.n)+" ✕</button>"}).join("")}
@@ -791,7 +854,7 @@ $("locOk").onclick=function(){var f=$("locF").value;if(!f){toast("Elige la fecha
 $("locL").onclick=function(e){var b=e.target.closest("[data-i]");if(!b)return;var L=ld("calendario-locales",[]);L.splice(+b.getAttribute("data-i"),1);sv("calendario-locales",L);festivos()};
 $("exp").onclick=function(){var o={},i,k;for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(/^calendario-/.test(k)&&k!="calendario-tiempo-datos")o[k]=localStorage.getItem(k)}
   var t=JSON.stringify(o),a=$("imp");a.value=t;
-  navigator.clipboard.writeText(t).then(function(){toast("Copiado. Pégalo en un sitio seguro.")},function(){a.select();toast("Mantén pulsado el texto del recuadro y cópialo.")})};
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Copiado. Pégalo en un sitio seguro.")},function(){a.select();toast("Mantén pulsado el texto del recuadro y cópialo.")})};
 $("impOk").onclick=function(){var o,k;try{o=JSON.parse($("imp").value);if(!Array.isArray(JSON.parse(o["calendario-items"])))throw 0}catch(e){toast("Esa copia no es válida o está incompleta.");return}
   if(!confirm("Se sustituirán los datos actuales por los de la copia. ¿Seguir?"))return;
   for(k in o)if(/^calendario-/.test(k))localStorage.setItem(k,o[k]);schedSync();setTimeout(function(){location.reload()},2000)};
