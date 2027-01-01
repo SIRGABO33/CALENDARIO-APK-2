@@ -1,6 +1,6 @@
 {
   "name": "calendario",
-  "version": "0.0.3",
+  "version": "0.0.43",
   "private": true,
   "dependencies": {
     "@capacitor/android": "^8.0.0",

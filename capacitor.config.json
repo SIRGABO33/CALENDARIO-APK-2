@@ -1,8 +1,10 @@
 {
   "appId": "com.calendario.alfa",
-  "appName": "Calendario",
+  "appName": "My Calendar",
   "webDir": "www",
   "plugins": {
-    "LocalNotifications": { "iconColor": "#0F766E" }
+    "LocalNotifications": {
+      "iconColor": "#0F766E"
+    }
   }
 }
