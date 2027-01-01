@@ -805,9 +805,20 @@ $("tiOk").onclick=function(){var x=$("tiOtro").value.match(/(?:id|localidad_(?:h
 $("tiRef").onclick=function(){tiempo(true)};
 $("dTiempo").onclick=function(){var f=iso(y,m,cur);closeN();tiSel=f;ir("tiempo")};
 /* ---- actualización ---- */
-var REPO="__REPO__",BUILD=+"__BUILD__"||0,upUrl="";
+var REPO="__REPO__",BUILD=+"__BUILD__"||0,upUrl="",upBajando=false;
+async function instala(b){
+  var T=NATIVE&&plug("FileTransfer"),F=NATIVE&&plug("Filesystem"),O=NATIVE&&plug("FileOpener"),oye;
+  if(!T||!F||!O){window.open(upUrl,"_blank");return}
+  if(upBajando)return;upBajando=true;b.textContent="Descargando…";
+  try{var ruta=(await F.getUri({directory:"CACHE",path:"actualizacion.apk"})).uri;
+    oye=await T.addListener("progress",function(p){if(p.contentLength>0)b.textContent="Descargando… "+Math.min(100,Math.round(p.bytes*100/p.contentLength))+"%"});
+    await T.downloadFile({url:upUrl,path:ruta,progress:true});
+    b.textContent="📲 Instalar actualización";
+    await O.open({filePath:ruta,contentType:"application/vnd.android.package-archive"})}
+  catch(e){b.textContent="🔄 Reintentar actualización";toast("No se ha podido descargar o abrir el instalador. Revisa la conexión y vuelve a intentarlo.")}
+  finally{upBajando=false;if(oye)oye.remove()}}
 $("mUp").onclick=async function(){var b=this;
-  if(upUrl){window.open(upUrl,"_blank");return}
+  if(upUrl){instala(b);return}
   if(!BUILD){toast("Solo funciona en la app compilada en GitHub.");return}
   b.textContent="Buscando…";
   var st=0;
@@ -816,7 +827,7 @@ $("mUp").onclick=async function(){var b=this;
     else{var q=await fetch(u,{cache:"no-store"});st=q.status;j=await q.json()}
     if(st!=200)throw 0;
     var n=+String(j.tag_name).replace("apk-",""),f=(j.assets||[]).filter(function(x){return/\.apk$/.test(x.name)})[0];
-    if(n>BUILD&&f){upUrl=f.browser_download_url;b.textContent="⬇️ Descargar versión "+n;return}
+    if(n>BUILD&&f){upUrl=f.browser_download_url;b.textContent="⬇️ Instalar versión "+n;return}
     b.textContent="✅ Ya tienes la última ("+BUILD+")"}
   catch(e){b.textContent="🔄 Buscar actualización";
     toast(st==404?"Error 404: GitHub no muestra versiones en "+REPO+". Revisa que sea público y tenga Releases.":st==403||st==429?"GitHub limita las consultas. Prueba dentro de una hora.":st?"GitHub ha respondido con el error "+st+".":"Sin conexión con GitHub. Revisa internet.")}};
