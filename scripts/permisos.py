@@ -12,3 +12,19 @@ assert '<application' in s, 'No se encontró <application> en el manifiesto'
 s = s.replace('<application', add + queries + '    <application', 1)
 open(p, 'w', encoding='utf-8').write(s)
 print('Permisos añadidos:', perms)
+
+# Firma siempre con la clave del repositorio, para poder actualizar encima.
+with open('android/app/build.gradle', 'a', encoding='utf-8') as g:
+    g.write("""
+android {
+    signingConfigs {
+        debug {
+            storeFile file('../../keystore/debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+}
+""")
+print('Firma fija configurada')
