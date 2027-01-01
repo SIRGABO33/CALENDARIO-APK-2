@@ -452,7 +452,7 @@ function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function ld(k,f){try{var v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}}
-function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(/^calendario-(items|locales|comunidad)$/.test(k))widgetPronto()}
 function saveAll(){sv("calendario-items",IT);sv("calendario-colores",CN);schedSync()}
 var IT=ld("calendario-items",null),CN=ld("calendario-colores",{}),lead=+ld("calendario-aviso",0)||0,done=ld("calendario-avisados",{});
 if(!Array.isArray(IT)){IT=[];var old=ld("calendario-notas",{});
@@ -499,6 +499,15 @@ function espBanner(){var e=especiales(y)[m+"-"+cur],o="";
     for(i=0;i<14;i++)o+='<i class="pt '+t[0]+'" style="left:'+(i*37%96+2)+'%;top:'+(t[0]=="burst"?i*53%75+8:0)+'%;font-size:'+(11+i%4*4)+'px;animation-delay:-'+(i*.47).toFixed(2)+'s;animation-duration:'+(3+i%5*.6)+'s">'+p[i%p.length]+(p[i%p.length]=="❤"||p[i%p.length]=="❄"?"\uFE0F":"")+"</i>";
     o='<div class="espb" style="background:'+e.g+'"><div aria-hidden="true">'+o+'</div><div class="big '+t[2]+'" aria-hidden="true">'+e.i+"</div><b>"+e.n+"</b><span>"+t[3]+"</span></div>"}
   $("espB").innerHTML=o}
+/* ---- datos para el widget: los próximos 13 meses ya calculados ---- */
+var wgT=0;
+function widgetSync(){var P=NATIVE&&plug("Preferences");if(!P)return;var o={},n=new Date(),i,d;
+  for(i=0;i<13;i++){var f=new Date(n.getFullYear(),n.getMonth()+i,1),Y=f.getFullYear(),M=f.getMonth(),H=hol(Y),L=[],fin=new Date(Y,M+1,0).getDate();
+    for(d=1;d<=fin;d++){if(H[M+"-"+d])L.push([d,H[M+"-"+d]]);dayIt(Y,M,d).forEach(function(it){L.push([d,(hr(it)>=0?two(it.hour)+":"+two(it.min||0)+" ":"")+it.text])})}
+    o[Y+"-"+M]=L}
+  P.set({key:"widget",value:JSON.stringify(o)}).catch(function(){})}
+function widgetPronto(){clearTimeout(wgT);wgT=setTimeout(widgetSync,300)}
+setTimeout(widgetSync,2000);
 function occ(it,Y,M,d){var s=pd(it.date),q=new Date(Y,M,d);if(q<s)return false;if(it.until&&q>pd(it.until))return false;var r=it.rep;if(!r)return +q==+s;if(r=="w")return Math.round((q-s)/864e5)%7==0;var l=Math.min(s.getDate(),new Date(Y,M+1,0).getDate());if(r=="m")return d==l;return M==s.getMonth()&&d==l}
 function hr(it){return it.hour==null?-1:it.hour}
 function dayIt(Y,M,d){return IT.filter(function(it){return occ(it,Y,M,d)}).sort(function(a,b){return hr(a)-hr(b)})}
