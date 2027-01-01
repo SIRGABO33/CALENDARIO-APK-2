@@ -237,12 +237,24 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .pg input,.pg select,.pg textarea{width:100%;box-sizing:border-box;margin-bottom:8px;font-size:16px}
 .res{display:block;width:100%;text-align:left;margin-bottom:6px;min-height:52px}
 #dW{width:100%;margin-bottom:8px}
-.espb{position:relative;overflow:hidden;border-radius:14px;margin:8px 0 6px;min-height:82px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:8px 44px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.6)}
-.espb b{font:900 20px/1.15 system-ui,sans-serif}.espb span{font:700 12px system-ui,sans-serif;letter-spacing:.15em;margin-top:4px}
-.espb i{position:absolute;font-style:normal;font-size:26px;animation:espF 2.4s ease-in-out infinite alternate}
-@keyframes espF{to{transform:translateY(-8px) rotate(10deg)}}
-@media (prefers-reduced-motion:reduce){.espb i{animation:none}}
-.d.esp{background:var(--e)!important;color:#fff;text-shadow:0 1px 3px #000}
+.espb{position:relative;overflow:hidden;isolation:isolate;flex:none;border-radius:18px;margin:8px 0 6px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7);box-shadow:inset 0 0 40px rgba(0,0,0,.25)}
+.espb::before{content:"";position:absolute;z-index:-1;width:360px;height:360px;top:50%;left:50%;margin:-180px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 12deg,transparent 0 30deg);animation:giro 24s linear infinite}
+.espb b{position:relative;font:900 22px/1.15 system-ui,sans-serif}.espb span{position:relative;font:700 12px system-ui,sans-serif;letter-spacing:.08em;margin-top:6px}
+.big{position:relative;font-size:58px;line-height:1.2;filter:drop-shadow(0 0 14px rgba(255,255,255,.7))}
+.beat{animation:beat 1.2s ease-in-out infinite}.swing{animation:swing 2s ease-in-out infinite alternate;transform-origin:50% 0}.pop{animation:pop 2s ease-in-out infinite}
+.pt{position:absolute;z-index:-1;font-style:normal;animation:fall 4s linear infinite}
+.pt.rise{animation-name:rise}.pt.burst{animation-name:burst;animation-timing-function:ease-out}
+@keyframes giro{to{transform:rotate(1turn)}}
+@keyframes beat{15%,45%{transform:scale(1.22)}30%,60%{transform:scale(1)}}
+@keyframes swing{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes pop{50%{transform:scale(1.18) rotate(-8deg)}}
+@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(200px) rotate(360deg)}}
+@keyframes rise{from{transform:translateY(200px)}50%{transform:translate(12px,85px)}to{transform:translateY(-30px)}}
+@keyframes burst{0%{transform:scale(0);opacity:1}70%{transform:scale(1.6) rotate(90deg);opacity:1}100%{transform:scale(2);opacity:0}}
+@keyframes brillo{50%{box-shadow:0 0 10px 2px #ffd166}}
+.pausa *,.pausa *::before{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.espb::before,.big,.pt,.d.esp{animation:none!important}}
+.d.esp{animation:brillo 2.4s ease-in-out infinite;background:var(--e)!important;color:#fff;text-shadow:0 1px 3px #000}
 .espc{position:absolute;left:1px;top:0;font-style:normal;font-size:13px}
 </style>
 </head>
@@ -462,7 +474,8 @@ function hol(Y){if(cache[Y])return cache[Y];
 function isoWeek(d){var x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-n);var s=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-s)/864e5+1)/7)}
 function gta(Y,M,d){return Y==2026&&M==10&&d==19&&Date.now()<=new Date(2026,10,19,23,59,59).getTime()}
 function hal(Y,M,d){return M==9&&d==31&&Date.now()<new Date(Y,10,2).getTime()}
-function especiales(Y){var E={},p=easter(Y);
+function espera(f){var t;return function(){clearTimeout(t);t=setTimeout(f,150)}}
+var ESP={};function especiales(Y){if(ESP[Y])return ESP[Y];var E=ESP[Y]={},p=easter(Y);
   function f(M,d,n,i,a,b){E[M+"-"+d]={n:n,i:i,g:"linear-gradient(135deg,"+a+","+b+")"}}
   function pas(q,n,i,a,b){var x=new Date(p);x.setDate(x.getDate()+q);f(x.getMonth(),x.getDate(),n,i,a,b)}
   f(0,1,"¡Feliz Año Nuevo!","🎆","#1e1b4b","#b45309");
@@ -479,8 +492,13 @@ function especiales(Y){var E={},p=easter(Y);
   f(11,25,"¡Feliz Navidad!","🎅","#b91c1c","#166534");
   f(11,31,"¡Feliz Nochevieja!","🥂","#0f172a","#a16207");
   return E}
-function espBanner(){var e=especiales(y)[m+"-"+cur];
-  $("espB").innerHTML=e?'<div class="espb" style="background:'+e.g+'"><i style="left:10px;top:12px" aria-hidden="true">'+e.i+'</i><i style="right:10px;bottom:14px;animation-delay:-1.2s" aria-hidden="true">'+e.i+"</i><b>"+e.n+"</b><span>"+cur+" DE "+MES[m].toUpperCase()+"</span></div>":""}
+/* tema: [movimiento de partículas, partículas, animación central, lema] */
+var TEMA={"🎆":["burst","✨🎉⭐","pop","Que se cumplan tus propósitos"],"💘":["rise","❤️💕🌹","beat","Hoy se celebra el amor"],"🎭":["fall","🎊🎉✨","swing","¡A disfrazarse!"],"💜":["rise","💜🌷✨","beat","Por la igualdad"],"👔":["rise","⭐💙🏆","swing","Para el mejor papá"],"🐣":["fall","🌸🥚🌼","swing","Llega la primavera"],"🌹":["fall","🌹📖🍃","swing","Rosas y libros"],"💐":["rise","🌸💖🌷","beat","Gracias, mamá"],"🔥":["rise","✨🔥⭐","beat","Noche de hogueras"],"🇪🇸":["fall","🎊✨⭐","swing","12 de octubre"],"🎄":["fall","❄️⭐❄️","swing","Noche de paz"],"🎅":["fall","❄️🎁❄️","swing","Felices fiestas"],"🥂":["burst","✨🎉🍾","pop","¡Por el año que llega!"]};
+function espBanner(){var e=especiales(y)[m+"-"+cur],o="";
+  if(e){var t=TEMA[e.i],p=Array.from(t[1].replace(/\uFE0F/g,"")),i;
+    for(i=0;i<14;i++)o+='<i class="pt '+t[0]+'" style="left:'+(i*37%96+2)+'%;top:'+(t[0]=="burst"?i*53%75+8:0)+'%;font-size:'+(11+i%4*4)+'px;animation-delay:-'+(i*.47).toFixed(2)+'s;animation-duration:'+(3+i%5*.6)+'s">'+p[i%p.length]+(p[i%p.length]=="❤"||p[i%p.length]=="❄"?"\uFE0F":"")+"</i>";
+    o='<div class="espb" style="background:'+e.g+'"><div aria-hidden="true">'+o+'</div><div class="big '+t[2]+'" aria-hidden="true">'+e.i+"</div><b>"+e.n+"</b><span>"+t[3]+"</span></div>"}
+  $("espB").innerHTML=o}
 function occ(it,Y,M,d){var s=pd(it.date),q=new Date(Y,M,d);if(q<s)return false;if(it.until&&q>pd(it.until))return false;var r=it.rep;if(!r)return +q==+s;if(r=="w")return Math.round((q-s)/864e5)%7==0;var l=Math.min(s.getDate(),new Date(Y,M+1,0).getDate());if(r=="m")return d==l;return M==s.getMonth()&&d==l}
 function hr(it){return it.hour==null?-1:it.hour}
 function dayIt(Y,M,d){return IT.filter(function(it){return occ(it,Y,M,d)}).sort(function(a,b){return hr(a)-hr(b)})}
@@ -745,6 +763,7 @@ $("agAviso").onclick=async function(){var a=av();a.on=!a.on;
   sv("calendario-agua-aviso",a);pintaAviso();schedSync();toast(a.on?"Aviso de agua activado a las "+a.h+":00":"Aviso de agua quitado")};
 $("agHora").onchange=function(){var a=av();a.h=+this.value;sv("calendario-agua-aviso",a);schedSync()};
 document.addEventListener("visibilitychange",reyes);
+document.addEventListener("visibilitychange",function(){document.documentElement.classList.toggle("pausa",document.hidden)});
 /* ---- tiempo (AEMET) ---- */
 var tiSel="",tiPide=0;
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
@@ -799,7 +818,7 @@ function buscaLoc(){var p=$("tiProv").value,q=norm($("tiLoc").value.trim()),r=$(
     r.innerHTML=v.slice(0,30).map(function(x){return'<button class="res" data-c="'+x[0]+'">'+esc(x[1])+"</button>"}).join("")+(v.length>30?"<p>Escribe para afinar la búsqueda ("+v.length+" localidades).</p>":v.length?"":"<p>No hay resultados.</p>")},
   function(){r.innerHTML="<p>No he podido cargar las localidades. Revisa la conexión y vuelve a intentarlo.</p>"})}
 $("tiProv").onchange=function(){$("tiLoc").value="";buscaLoc()};
-$("tiLoc").oninput=buscaLoc;
+$("tiLoc").oninput=espera(buscaLoc);
 $("tiRes").onclick=function(e){var b=e.target.closest("[data-c]");if(!b)return;$("tiLoc").value="";this.innerHTML="";muni(b.getAttribute("data-c"))};
 $("tiOk").onclick=function(){var x=$("tiOtro").value.match(/(?:id|localidad_(?:h_)?|^\s*)(\d{5})(?!\d)/);if(x){$("tiOtro").value="";muni(x[1])}else $("tiMsg").textContent="Pega el enlace de AEMET de tu pueblo (acaba en -id y 5 números)."};
 $("tiRef").onclick=function(){tiempo(true)};
@@ -849,7 +868,7 @@ function busca(){var q=norm($("bq").value.trim()),L=IT.filter(function(it){retur
   L.sort(function(a,b){return(a.p?a.p.n:999)-(b.p?b.p.n:999)});
   $("bres").innerHTML=(q?"":"<h3>Próximos</h3>")+(L.map(function(x){var d=x.p?x.p.d:pd(x.it.date);
     return'<button class="res" data-f="'+iso(d.getFullYear(),d.getMonth(),d.getDate())+'">'+(x.it.em||IC[x.it.type])+" "+esc(x.it.text)+"<br><small>"+d.getDate()+" de "+MES[d.getMonth()]+" de "+d.getFullYear()+(x.p?" · "+(x.p.n==0?"hoy":x.p.n==1?"mañana":"faltan "+x.p.n+" días"):"")+"</small></button>"}).join("")||"<p>"+(q?"No hay resultados.":"Nada en los próximos días.")+"</p>")}
-$("bq").oninput=busca;
+$("bq").oninput=espera(busca);
 $("bres").onclick=function(e){var b=e.target.closest("[data-f]");if(!b)return;var d=pd(b.getAttribute("data-f"));y=d.getFullYear();m=d.getMonth();mode="mes";ir("cal");render();openN(d.getDate())};
 /* ---- gasolineras ---- */
 var gaDatos=null,gaPos=null,gaN=0;
@@ -861,6 +880,7 @@ async function gaBaja(){if(gaDatos&&gaDatos.dia==dk(0)&&Date.now()-gaDatos.t<36e
     if(H){var r=await H.request({url:u,method:"GET",headers:{Accept:"application/json"},connectTimeout:20000,readTimeout:60000});if(r.status!=200)throw 0;j=typeof r.data=="string"?JSON.parse(r.data):r.data}
     else{var q=await fetch(u,{headers:{Accept:"application/json"}});if(!q.ok)throw 0;j=await q.json()}
     if(!j.ListaEESSPrecio||!j.ListaEESSPrecio.length)throw 0;
+    j.ListaEESSPrecio.forEach(function(e){e.la=gaNum(e["Latitud"]);e.lo=gaNum(e["Longitud (WGS84)"])});
     return gaDatos={t:Date.now(),dia:dk(0),fecha:j.Fecha||"",L:j.ListaEESSPrecio}}catch(e){}
   throw 0}
 async function gaPosicion(){var G=NATIVE&&plug("Geolocation"),o={enableHighAccuracy:true,timeout:15000,maximumAge:60000},p;
@@ -868,7 +888,7 @@ async function gaPosicion(){var G=NATIVE&&plug("Geolocation"),o={enableHighAccur
   else p=await new Promise(function(ok,no){navigator.geolocation.getCurrentPosition(ok,no,o)});
   return p.coords}
 function gaPinta(){if(!gaDatos||!gaPos)return;var k=$("gaTipo").value,km=+$("gaKm").value,max=gaNum($("gaMax").value),ord=$("gaOrd").value;
-  var v=gaDatos.L.map(function(e){return{e:e,p:gaNum(e[k]),d:gaKmA(gaPos.latitude,gaPos.longitude,gaNum(e["Latitud"]),gaNum(e["Longitud (WGS84)"]))}})
+  var v=gaDatos.L.map(function(e){return{e:e,p:gaNum(e[k]),d:gaKmA(gaPos.latitude,gaPos.longitude,e.la,e.lo)}})
     .filter(function(x){return x.p>0&&x.d<=km&&(!(max>0)||x.p<=max)&&x.e["Tipo Venta"]!="R"})
     .sort(function(a,b){return ord=="p"?a.p-b.p||a.d-b.d:a.d-b.d||a.p-b.p});
   $("gaMsg").textContent=(v.length?v.length+" gasolineras":"Ninguna gasolinera cumple esos filtros")+" · precios del "+gaDatos.fecha;
