@@ -162,13 +162,13 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #toast.on{transform:none}
 @keyframes pop{0%{transform:scale(.78)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
-#sp{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 38%,#14938a 0%,#0f766e 46%,#0a4f4a 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;transition:opacity .45s ease}
+#sp{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#ef4444 0 30%,#fafafa 30% 100%);color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;transition:opacity .45s ease}
 #sp.out{opacity:0;pointer-events:none}
-#sp .ver{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:16px;font-size:13px;color:#d3f4f0;animation:rise .6s .6s both ease-out}
-#sp .ver b{margin-left:6px;padding:3px 9px;border-radius:10px;background:#c0262d;color:#fff;font-size:11px;letter-spacing:.08em}
+#sp .ver{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:16px;font-size:13px;color:#fff;animation:rise .6s .6s both ease-out}
+#sp .ver b{margin-left:6px;padding:3px 9px;border-radius:10px;background:#111;color:#fff;font-size:11px;letter-spacing:.08em}
 #sp svg{width:112px;height:112px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35));animation:popin .7s cubic-bezier(.34,1.56,.64,1)}
-#sp h2{font:400 34px/1.1 Georgia,"Times New Roman",serif;color:#fff;margin:0;animation:rise .6s .25s both ease-out}
-#sp p{margin:0;color:#c9ece8;animation:rise .6s .4s both ease-out}
+#sp h2{font:400 34px/1.1 Georgia,"Times New Roman",serif;color:#111;margin:0;animation:rise .6s .25s both ease-out}
+#sp p{margin:0;color:#52525b;animation:rise .6s .4s both ease-out}
 #sp p::first-letter{text-transform:uppercase}
 .em{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:12px;line-height:1;font-style:normal;white-space:nowrap;pointer-events:none}
 .emr{display:flex;flex-wrap:wrap;gap:6px}
@@ -238,19 +238,19 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .res{display:block;width:100%;text-align:left;margin-bottom:6px;min-height:52px}
 #dW{width:100%;margin-bottom:8px}
 .espb{position:relative;overflow:hidden;isolation:isolate;flex:none;border-radius:18px;margin:8px 0 6px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7);box-shadow:inset 0 0 40px rgba(0,0,0,.25)}
-.espb::before{content:"";position:absolute;z-index:-1;width:360px;height:360px;top:50%;left:50%;margin:-180px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 12deg,transparent 0 30deg);animation:giro 24s linear infinite}
+.espb::before{content:"";position:absolute;z-index:-1;width:360px;height:360px;top:50%;left:50%;margin:-180px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 12deg,transparent 0 30deg);animation:esp-giro 24s linear infinite}
 .espb b{position:relative;font:900 22px/1.15 system-ui,sans-serif}.espb span{position:relative;font:700 12px system-ui,sans-serif;letter-spacing:.08em;margin-top:6px}
 .big{position:relative;font-size:58px;line-height:1.2;filter:drop-shadow(0 0 14px rgba(255,255,255,.7))}
-.beat{animation:beat 1.2s ease-in-out infinite}.swing{animation:swing 2s ease-in-out infinite alternate;transform-origin:50% 0}.pop{animation:pop 2s ease-in-out infinite}
-.pt{position:absolute;z-index:-1;font-style:normal;animation:fall 4s linear infinite}
-.pt.rise{animation-name:rise}.pt.burst{animation-name:burst;animation-timing-function:ease-out}
-@keyframes giro{to{transform:rotate(1turn)}}
-@keyframes beat{15%,45%{transform:scale(1.22)}30%,60%{transform:scale(1)}}
-@keyframes swing{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
-@keyframes pop{50%{transform:scale(1.18) rotate(-8deg)}}
-@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(200px) rotate(360deg)}}
-@keyframes rise{from{transform:translateY(200px)}50%{transform:translate(12px,85px)}to{transform:translateY(-30px)}}
-@keyframes burst{0%{transform:scale(0);opacity:1}70%{transform:scale(1.6) rotate(90deg);opacity:1}100%{transform:scale(2);opacity:0}}
+.beat{animation:esp-beat 1.2s ease-in-out infinite}.swing{animation:esp-swing 2s ease-in-out infinite alternate;transform-origin:50% 0}.pop{animation:esp-pop 2s ease-in-out infinite}
+.pt{position:absolute;z-index:-1;font-style:normal;animation:esp-fall 4s linear infinite}
+.pt.rise{animation-name:esp-rise}.pt.burst{animation-name:esp-burst;animation-timing-function:ease-out}
+@keyframes esp-giro{to{transform:rotate(1turn)}}
+@keyframes esp-beat{15%,45%{transform:scale(1.22)}30%,60%{transform:scale(1)}}
+@keyframes esp-swing{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes esp-pop{50%{transform:scale(1.18) rotate(-8deg)}}
+@keyframes esp-fall{from{transform:translateY(-30px)}to{transform:translateY(200px) rotate(360deg)}}
+@keyframes esp-rise{from{transform:translateY(200px)}50%{transform:translate(12px,85px)}to{transform:translateY(-30px)}}
+@keyframes esp-burst{0%{transform:scale(0);opacity:1}70%{transform:scale(1.6) rotate(90deg);opacity:1}100%{transform:scale(2);opacity:0}}
 @keyframes brillo{50%{box-shadow:0 0 10px 2px #ffd166}}
 .pausa *,.pausa *::before{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.espb::before,.big,.pt,.d.esp{animation:none!important}}
@@ -259,7 +259,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </style>
 </head>
 <body>
-<div id="sp" role="status" aria-live="polite"><div class="ver">Versión 0.043<b>ALFA</b></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4f46e5"/><stop offset="1" stop-color="#0ea5a4"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#lg)"/><rect x="25" y="28" width="50" height="48" rx="10" fill="#fff"/><path d="M25 38a10 10 0 0 1 10-10h30a10 10 0 0 1 10 10v7H25Z" fill="#fb7185"/><g stroke="#312e81" stroke-width="5" stroke-linecap="round"><path d="M37 23v10M63 23v10"/></g><circle cx="37" cy="55" r="3.6" fill="#c7d2fe"/><circle cx="50" cy="55" r="3.6" fill="#c7d2fe"/><circle cx="63" cy="55" r="3.6" fill="#c7d2fe"/><circle cx="37" cy="66" r="3.6" fill="#c7d2fe"/><circle cx="50" cy="66" r="3.6" fill="#c7d2fe"/><path d="M63 57l3.2 6.8 7.3 1-5.3 5.2 1.3 7.4-6.5-3.6-6.5 3.6 1.3-7.4-5.3-5.2 7.3-1Z" fill="#fbbf24" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><h2 id="spH"></h2><p id="spD"></p></div>
+<div id="sp" role="status" aria-live="polite"><div class="ver">Versión 0.043<b>ALFA</b></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="icR"><rect width="100" height="100" rx="22"/></clipPath></defs><g clip-path="url(#icR)"><rect width="100" height="100" fill="#fafafa"/><rect width="100" height="32" fill="#ef4444"/></g><g font-family="sans-serif" text-anchor="middle"><text x="50" y="22" font-size="11" font-weight="700" fill="#fff">MY CAL</text><text x="50" y="76" font-size="42" font-weight="800" fill="#111">31</text></g></svg><h2 id="spH"></h2><p id="spD"></p></div>
 <div id="mbg" hidden></div>
 <nav id="menu" aria-label="Menú" hidden>
   <button id="mCal" class="on">📅 Calendario</button>
@@ -513,10 +513,10 @@ function grid(Y,M,mini){
     if(d<1||d>n){h+='<div class="d"></div>';continue}
     var L=dayIt(Y,M,d),hn=H[M+"-"+d],td=Y==TY&&M==TM&&d==TD,g=gta(Y,M,d),hw=hal(Y,M,d),cs=[],c="d",st="",ax=mini?[]:evs(Y,M,d),a1=ax.filter(function(q){return q.k!="m"})[0],a2=ax.filter(function(q){return q.k=="m"})[0];
     L.forEach(function(it){if(it.col&&cs.indexOf(it.col)<0)cs.push(it.col)});
-    if(i%7>=5)c+=" fin";if(hn)c+=" fest";var ems=[];if(!mini)L.forEach(function(it){if(it.em&&ems.indexOf(it.em)<0)ems.push(it.em)});if(L.length&&(mini||!ems.length))c+=" cn";if(td)c+=" hoy";if(g)c+=" gtc";if(hw)c+=" hwn";var es=especiales(Y)[M+"-"+d];if(es)c+=" esp";
+    if(i%7>=5)c+=" fin";if(hn)c+=" fest";var ems=[];if(!mini)L.forEach(function(it){if(it.em&&ems.indexOf(it.em)<0)ems.push(it.em)});if(L.length&&(mini||!ems.length))c+=" cn";if(td)c+=" hoy";if(g)c+=" gtc";var es=especiales(Y)[M+"-"+d];var nac=es&&/^(0-1|9-12|11-25)$/.test(M+"-"+d);if(nac)c+=" esp";
     if(cs.length){c+=" kc";st=' style="--a:var(--c-'+cs[0]+');--b:var(--c-'+(cs[1]||cs[0])+')"'}
-    if(es)st=' style="--e:'+es.g+'"';
-    h+='<div class="'+c+'"'+st+' data-d="'+d+'"'+(mini?'':' tabindex="0" role="button" aria-label="'+d+' de '+MES[M]+(hn?", "+hn:"")+(g?", lanzamiento de GTA VI":"")+(hw?", Halloween":"")+(ax.length?", "+ax.map(function(q){return q.t}).join(", "):"")+(L.length?", "+L.length+(L.length==1?" anotación":" anotaciones"):"")+'"'+(td?' aria-current="date"':''))+'>'+d+(g?'<i class="gt">🎮</i>':'')+(es&&!mini?'<i class="espc">'+es.i+'</i>':'')+(a1?'<i class="ss">'+a1.i+'</i>':'')+(a2?'<i class="mn">'+a2.i+'</i>':'')+(ems.length?'<i class="em">'+ems.slice(0,2).join("")+'</i>':'')+'</div>'}
+    if(nac)st=' style="--e:'+es.g+'"';
+    h+='<div class="'+c+'"'+st+' data-d="'+d+'"'+(mini?'':' tabindex="0" role="button" aria-label="'+d+' de '+MES[M]+(hn?", "+hn:"")+(g?", lanzamiento de GTA VI":"")+(hw?", Halloween":"")+(ax.length?", "+ax.map(function(q){return q.t}).join(", "):"")+(L.length?", "+L.length+(L.length==1?" anotación":" anotaciones"):"")+'"'+(td?' aria-current="date"':''))+'>'+d+(g?'<i class="gt">🎮</i>':'')+((es||hw)&&!mini?'<i class="espc">'+(es?es.i:"🎃")+'</i>':'')+(a1?'<i class="ss">'+a1.i+'</i>':'')+(a2?'<i class="mn">'+a2.i+'</i>':'')+(ems.length?'<i class="em">'+ems.slice(0,2).join("")+'</i>':'')+'</div>'}
   return h+'</div>'}
 /* ---- astronomía: estaciones, fases lunares y cambio de hora (hora de España) ---- */
 var SEA=[[485,324.96,1934.136],[203,337.23,32964.467],[199,342.08,20.186],[182,27.85,445267.112],[156,73.14,45036.886],[136,171.52,22518.443],[77,222.54,65928.934],[74,296.72,3034.906],[70,243.58,9037.513],[58,119.81,33718.147],[52,297.17,150.678],[50,21.02,2281.226],[45,247.54,29929.562],[44,325.15,31555.956],[29,60.93,4443.417],[18,155.12,67555.328],[17,288.79,4562.452],[16,198.04,62894.029],[14,199.76,31436.921],[12,95.39,14577.848],[12,287.11,31931.756],[12,320.81,34777.259],[9,227.73,1222.114],[8,15.45,16859.074]];
