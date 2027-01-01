@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Calendar</title>
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--fg:#16202e;--mut:#66717f;--line:#dde2e8;--acc:#0f766e;--accfg:#fff;--hol:#c0262d;--holbg:#fbe9ea;--wkbg:#eef1f4;--fin:#5b3fc4;--finbg:#ece8fb;--c-y:#fde047;--c-o:#fdba74;--c-r:#fca5a5;--c-p:#f9a8d4;--c-v:#c4b5fd;--c-b:#93c5fd;--c-g:#86efac;--c-k:#cbd5e1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f7f7f7;--card:#fff;--fg:#111111;--mut:#5f5f66;--line:#e4e4e7;--acc:#dc2626;--accfg:#fff;--hol:#b91c1c;--holbg:#fee2e2;--wkbg:#111111;--fin:#dc2626;--finbg:#f0f0f1;--c-y:#fde047;--c-o:#fdba74;--c-r:#fca5a5;--c-p:#f9a8d4;--c-v:#c4b5fd;--c-b:#93c5fd;--c-g:#86efac;--c-k:#cbd5e1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161e;--card:#18212c;--fg:#e8edf3;--mut:#93a0ae;--line:#2a3643;--acc:#2dd4bf;--accfg:#06201c;--hol:#ff8a8f;--holbg:#3a2226;--wkbg:#1d2833;--fin:#b9acff;--finbg:#2a2647;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#10161e;--card:#18212c;--fg:#e8edf3;--mut:#93a0ae;--line:#2a3643;--acc:#2dd4bf;--accfg:#06201c;--hol:#ff8a8f;--holbg:#3a2226;--wkbg:#1d2833;--fin:#b9acff;--finbg:#2a2647;color-scheme:dark}
 *{box-sizing:border-box}
@@ -268,6 +268,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   <button id="mGa">⛽ Gasolineras</button>
   <button id="mBu">🔎 Buscar y próximos</button>
   <button id="mAj">⚙️ Festivos y copia</button>
+  <button id="mWe">⭐ Mis webs favoritas</button>
+  <button id="mAv">⏰ Avisos recurrentes</button>
+  <button id="mCf">🎨 Configuración</button>
   <button id="mUp">🔄 Buscar actualización</button>
 </nav>
 <section id="agua" class="app" hidden>
@@ -314,6 +317,28 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   <p id="gaMsg" aria-live="polite"></p>
   <div id="gaRes"></div>
   <p>Fuente: Geoportal de Gasolineras (Ministerio). Los precios pueden cambiar; compruébalos en el surtidor.</p>
+</section>
+<section id="webs" class="app pg" hidden>
+  <div class="bar"><button class="mb" aria-label="Abrir menú">☰</button><h2>⭐ Mis webs</h2></div>
+  <input id="weN" placeholder="Nombre (ej.: Mi banco)" maxlength="40" aria-label="Nombre">
+  <input id="weU" type="url" placeholder="Enlace (ej.: google.es)" aria-label="Enlace">
+  <button id="weOk" class="res">Añadir web</button>
+  <div id="weL"></div>
+</section>
+<section id="avis" class="app pg" hidden>
+  <div class="bar"><button class="mb" aria-label="Abrir menú">☰</button><h2>⏰ Avisos</h2></div>
+  <input id="avT" placeholder="Título (ej.: Tomar medicación)" maxlength="60" aria-label="Título">
+  <label>Repetición<select id="avF"><option value="d">Una vez al día</option><option value="v">Varias veces al día</option><option value="s">Una vez a la semana</option><option value="m">Una vez al mes</option></select></label>
+  <label id="avDS" hidden>Día de la semana<select id="avS"><option value="2">Lunes</option><option value="3">Martes</option><option value="4">Miércoles</option><option value="5">Jueves</option><option value="6">Viernes</option><option value="7">Sábado</option><option value="1">Domingo</option></select></label>
+  <label id="avDM" hidden>Día del mes (1 a 31)<input id="avM" type="number" min="1" max="31" value="1"></label>
+  <div id="avH"></div>
+  <button id="avMas" class="res" hidden>+ Añadir otra hora</button>
+  <button id="avOk" class="res">Guardar aviso</button>
+  <div id="avL"></div>
+</section>
+<section id="cfg" class="app pg" hidden>
+  <div class="bar"><button class="mb" aria-label="Abrir menú">☰</button><h2>🎨 Configuración</h2></div>
+  <label>Apariencia<select id="cfT"><option value="light">Modo claro</option><option value="dark">Modo oscuro</option></select></label>
 </section>
 <section id="buscar" class="app pg" hidden>
   <div class="bar"><button class="mb" aria-label="Abrir menú">☰</button><h2>Buscar</h2></div>
@@ -726,18 +751,18 @@ function avisosAgua(){var a=ld("calendario-agua-aviso",{on:false,h:20}),r=ld("ca
   return o}
 function hid(s){var x=0;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))|0;return Math.abs(x)%2147000000+1}
 async function nativeSync(){
-  var its=buildAlerts().concat(avisosAgua()).filter(function(a){return a.t>Date.now()+3000}).sort(function(a,b){return a.t-b.t}).slice(0,100);
+  var rp=repetidos(),its=buildAlerts().concat(avisosAgua()).filter(function(a){return a.t>Date.now()+3000}).sort(function(a,b){return a.t-b.t}).slice(0,100);
   var p=await LN.checkPermissions();
-  if(p.display!="granted"){if(!its.length)return;p=await LN.requestPermissions();if(p.display!="granted"){toast("Activa las notificaciones de la app en los ajustes del móvil para recibir los avisos.");return}}
+  if(p.display!="granted"){if(!its.length&&!rp.length)return;p=await LN.requestPermissions();if(p.display!="granted"){toast("Activa las notificaciones de la app en los ajustes del móvil para recibir los avisos.");return}}
   var pe=await LN.getPending();if(pe.notifications&&pe.notifications.length)await LN.cancel({notifications:pe.notifications});
-  if(!its.length)return;
-  await LN.schedule({notifications:its.map(function(a){return{id:hid(a.id),title:a.title,body:a.body,schedule:{at:new Date(a.t),allowWhileIdle:true}}})});
+  if(!its.length&&!rp.length)return;
+  await LN.schedule({notifications:its.map(function(a){return{id:hid(a.id),title:a.title,body:a.body,schedule:{at:new Date(a.t),allowWhileIdle:true}}}).concat(rp)});
   try{var e=await LN.checkExactNotificationSetting();if(e.exact_alarm!="granted"&&!ld("calendario-exacto",0)){sv("calendario-exacto",1);toast("Para que los avisos suenen a su hora, permite «Alarmas y recordatorios» a la app.");await LN.changeExactNotificationSetting()}}catch(x){}}
 function schedSync(){if(!LN)return;clearTimeout(syncT);syncT=setTimeout(function(){nativeSync().catch(function(){})},1500)}
 /* ---- menú y agua ---- */
 var META=2000,vista="cal";
 function menu(o){$("menu").hidden=$("mbg").hidden=!o}
-function ir(v){vista=v;[["cal","mCal"],["agua","mAg"],["tiempo","mTi"],["buscar","mBu"],["gas","mGa"],["aj","mAj"]].forEach(function(x){$(x[0]).hidden=v!=x[0];$(x[1]).className=v==x[0]?"on":""});menu(false);if(v=="agua"){agua();pintaAviso();di(0)}if(v=="tiempo")tiempo();if(v=="buscar")busca();if(v=="aj")ajustes();if(v=="gas")gaAbre();window.scrollTo(0,0)}
+function ir(v){vista=v;[["cal","mCal"],["agua","mAg"],["tiempo","mTi"],["buscar","mBu"],["gas","mGa"],["aj","mAj"],["webs","mWe"],["avis","mAv"],["cfg","mCf"]].forEach(function(x){$(x[0]).hidden=v!=x[0];$(x[1]).className=v==x[0]?"on":""});menu(false);if(v=="agua"){agua();pintaAviso();di(0)}if(v=="tiempo")tiempo();if(v=="buscar")busca();if(v=="aj")ajustes();if(v=="webs")websPinta();if(v=="avis")avPinta();if(v=="cfg")$("cfT").value=temaActual();if(v=="gas")gaAbre();window.scrollTo(0,0)}
 function dk(n){var D=new Date();D.setDate(D.getDate()-n);return iso(D.getFullYear(),D.getMonth(),D.getDate())}
 function suma(a){return(a||[]).reduce(function(x,y){return x+y},0)}
 function lit(ml){return(ml/1000).toLocaleString("es-ES",{maximumFractionDigits:2})+" L"}
@@ -914,6 +939,36 @@ function gaAbre(){var c=ld("calendario-gas",null);if(c){$("gaTipo").value=c.k;$(
 $("mGa").onclick=function(){ir("gas")};
 $("gaOk").onclick=gaBusca;
 $("gaRes").onclick=function(e){var b=e.target.closest("[data-g]");if(b)window.open("https://www.google.com/maps/search/?api=1&query="+b.getAttribute("data-g"),"_blank")};
+/* ---- webs, avisos recurrentes y tema ---- */
+function temaActual(){return ld("calendario-tema","")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}
+function ponTema(){var t=ld("calendario-tema","");if(t)document.documentElement.setAttribute("data-theme",t)}
+ponTema();
+$("cfT").onchange=function(){sv("calendario-tema",this.value);ponTema()};
+function websPinta(){$("weL").innerHTML=ld("calendario-webs",[]).map(function(w,i){return'<div class="bar"><button class="res" style="flex:1;min-width:0" data-a="'+i+'"><b>'+esc(w.n)+"</b><br><small>"+esc(w.u)+'</small></button><button data-b="'+i+'" aria-label="Borrar">✕</button></div>'}).join("")||"<p>Aún no has guardado ninguna web.</p>"}
+$("weOk").onclick=function(){var u=$("weU").value.trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;
+  try{if(new URL(u).hostname.indexOf(".")<0)throw 0}catch(e){toast("Escribe un enlace válido.");return}
+  var L=ld("calendario-webs",[]);L.push({n:$("weN").value.trim()||new URL(u).hostname,u:u});sv("calendario-webs",L);$("weN").value=$("weU").value="";websPinta()};
+$("weL").onclick=function(e){var b=e.target.closest("button");if(!b)return;var L=ld("calendario-webs",[]);
+  if(b.dataset.a)window.open(L[+b.dataset.a].u,"_blank");else if(confirm("¿Borrar esta web?")){L.splice(+b.dataset.b,1);sv("calendario-webs",L);websPinta()}};
+function avHora(v){var i=document.createElement("input");i.type="time";i.value=v||"09:00";i.setAttribute("aria-label","Hora del aviso");$("avH").appendChild(i)}
+function avForm(){var f=$("avF").value;$("avDS").hidden=f!="s";$("avDM").hidden=f!="m";$("avMas").hidden=f!="v";$("avH").innerHTML="";avHora();if(f=="v")avHora("21:00")}
+$("avF").onchange=avForm;$("avMas").onclick=function(){avHora("15:00")};avForm();
+var NOMD=["","domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+function avPinta(){$("avL").innerHTML=ld("calendario-avisos",[]).map(function(a,i){var c=a.f=="s"?"Cada "+NOMD[a.s]:a.f=="m"?"El día "+a.m+" de cada mes"+(a.m>28?" (o el último)":""):"Cada día";
+  return'<button class="res" data-i="'+i+'"><b>'+esc(a.t)+"</b><br><small>"+c+" · "+a.h.join(", ")+" ✕</small></button>"}).join("")||"<p>No hay avisos.</p>"}
+$("avOk").onclick=function(){var t=$("avT").value.trim(),f=$("avF").value,m=+$("avM").value,h=[].map.call($("avH").children,function(i){return i.value}).filter(function(v,i,a){return v&&a.indexOf(v)==i}).sort();
+  if(!t||!h.length){toast("Pon un título y una hora.");return}
+  if(f=="m"&&!(m>=1&&m<=31)){toast("El día del mes debe estar entre 1 y 31.");return}
+  var L=ld("calendario-avisos",[]);L.push({id:Date.now(),t:t,f:f,h:h,s:+$("avS").value,m:m});sv("calendario-avisos",L);$("avT").value="";avForm();avPinta();schedSync();
+  if(!LN)toast("Los avisos solo suenan en la app instalada.")};
+$("avL").onclick=function(e){var b=e.target.closest("[data-i]");if(!b||!confirm("¿Borrar este aviso?"))return;var L=ld("calendario-avisos",[]);L.splice(+b.dataset.i,1);sv("calendario-avisos",L);avPinta();schedSync()};
+function repetidos(){var r=[];ld("calendario-avisos",[]).forEach(function(a){a.h.forEach(function(h){var p=h.split(":"),on={hour:+p[0],minute:+p[1]};if(a.f=="s")on.weekday=a.s;if(a.f=="m")on.day=a.m;
+  if(a.f=="m"&&a.m>28){/* meses cortos: avisa el último día */var n=new Date(),i;
+    for(i=0;i<12;i++){var fin=new Date(n.getFullYear(),n.getMonth()+i+1,0),d=new Date(fin.getFullYear(),fin.getMonth(),Math.min(a.m,fin.getDate()),+p[0],+p[1]);
+      if(d>n)r.push({id:hid("rec"+a.id+h+"-"+d.getFullYear()+"-"+d.getMonth()),title:a.t,body:"Aviso de las "+h,schedule:{at:d,allowWhileIdle:true}})}
+    return}
+  r.push({id:hid("rec"+a.id+h),title:a.t,body:"Aviso de las "+h,schedule:{on:on,allowWhileIdle:true}})})});return r}
+["mWe","mAv","mCf"].forEach(function(id,i){$(id).onclick=function(){ir(["webs","avis","cfg"][i])}});
 /* ---- ajustes ---- */
 function ajustes(){$("com").value=ld("calendario-comunidad","");
   $("locL").innerHTML=ld("calendario-locales",[]).map(function(l,i){return'<button class="res" data-i="'+i+'">'+l.f.split("-").reverse().join("/")+" "+esc(l.n)+" ✕</button>"}).join("")}
